@@ -104,12 +104,29 @@
           <input id="login-name-input" type="text" placeholder="اكتب اسمك الكامل" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1" data-i18n="googleEmailLabel">حساب Google</label>
-          <input id="login-email-input" type="email" placeholder="student@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" dir="ltr" />
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1" data-i18n="googleEmailLabel">البريد الإلكتروني</label>
+          <input id="login-email-input" type="email" placeholder="name@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" dir="ltr" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1" data-i18n="passwordLabel">كلمة المرور (للدخول بالبريد أو إنشاء حساب)</label>
+          <input id="login-password-input" type="password" placeholder="••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" dir="ltr" />
         </div>
       </div>
 
-      <div id="login-step-1" class="space-y-3">
+      <div id="login-step-1" class="space-y-2.5">
+        <div class="grid grid-cols-2 gap-2">
+          <button id="email-signin-btn" type="button" class="py-2.5 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition shadow">
+            دخول بالبريد
+          </button>
+          <button id="email-signup-btn" type="button" class="py-2.5 px-3 rounded-xl border border-cyan-500/50 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-50 dark:hover:bg-cyan-950/50 font-bold text-xs transition">
+            إنشاء حساب جديد
+          </button>
+        </div>
+        <div class="flex items-center gap-2 text-[11px] text-slate-400 py-0.5">
+          <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+          <span>أو</span>
+          <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+        </div>
         <button id="google-login-btn" class="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 font-bold text-sm transition shadow-lg">
           <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.7 14.8.7 12 .7 7.4.7 3.5 3.4 1.6 7.3l3.6 2.8C6.1 7.2 8.8 5 12 5z"/>
@@ -119,29 +136,6 @@
           </svg>
           <span data-i18n="signInGoogle">المتابعة بحساب Google</span>
         </button>
-      </div>
-
-      <!-- Step 2: 6-digit Verification Code (OTP) -->
-      <div id="login-step-2" class="hidden space-y-4">
-        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200 dark:border-cyan-800 text-xs space-y-1">
-          <div class="font-bold text-cyan-800 dark:text-cyan-200 flex items-center gap-1.5">
-            <i data-lucide="shield-alert" class="w-4 h-4"></i>
-            <span data-i18n="otpTitle">التحقق من ملكية حساب Google</span>
-          </div>
-          <p class="text-cyan-700 dark:text-cyan-300" id="otp-sent-hint"></p>
-          <div class="font-mono text-sm font-black tracking-widest text-cyan-900 dark:text-cyan-100 pt-1">
-            <span data-i18n="otpDemoLabel">رمز التحقق:</span> <span id="otp-preview-code" class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-cyan-300 dark:border-cyan-700"></span>
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1" data-i18n="otpInputLabel">أدخل رمز التحقق المكون من 6 أرقام</label>
-          <input id="otp-input" type="text" maxlength="6" inputmode="numeric" dir="ltr" placeholder="------" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-center text-xl font-mono font-black tracking-[0.4em] focus:outline-none focus:ring-2 focus:ring-cyan-500" />
-        </div>
-        <div class="flex gap-2">
-          <button id="otp-back-btn" class="px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="changeAccount">تغيير</button>
-          <button id="otp-verify-btn" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition shadow-lg" data-i18n="verifyOtpBtn">تأكيد الدخول</button>
-        </div>
-        <button id="otp-resend-btn" class="w-full text-xs text-cyan-600 hover:underline font-semibold" data-i18n="resendOtp">إرسال رمز تحقق جديد</button>
       </div>
 
       <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
@@ -506,6 +500,31 @@
           <div id="admin-panel" class="hidden space-y-6">
             <!-- Owner Quick Analytics -->
             <div id="admin-analytics-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+            <!-- Change Admin Code Card -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3">
+              <h3 class="font-bold text-sm flex items-center gap-2">
+                <i data-lucide="key-round" class="w-4 h-4 text-amber-500"></i>
+                <span>تغيير كود المشرف</span>
+              </h3>
+              <p class="text-xs text-slate-500">يُحفظ الكود مشفّراً (SHA-256) في قاعدة البيانات ولن يظهر أبداً في كود الموقع.</p>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="new-admin-code-input" type="password" placeholder="أدخل كود المشرف الجديد (4 أحرف أو أرقام على الأقل)" class="flex-1 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                <button id="save-admin-code-btn" type="button" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">حفظ الكود الجديد</button>
+              </div>
+            </div>
+
+            <!-- Single-Device Manager Card -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-sm flex items-center gap-2">
+                  <i data-lucide="smartphone" class="w-4 h-4 text-cyan-500"></i>
+                  <span>إدارة أجهزة الطلاب (جهاز واحد لكل حساب)</span>
+                </h3>
+                <button id="refresh-devices-btn" type="button" class="text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline">تحديث</button>
+              </div>
+              <div id="admin-devices-list" class="space-y-2 max-h-72 overflow-y-auto custom-scroll text-xs"></div>
+            </div>
 
             <!-- Owner Live Announcement Sender -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3">
@@ -7801,7 +7820,7 @@
     function renderAdmin() {
       $('admin-lock-box').classList.toggle('hidden', state.adminUnlocked);
       $('admin-panel').classList.toggle('hidden', !state.adminUnlocked);
-      if (state.adminUnlocked) renderAdminAnalytics();
+      if (state.adminUnlocked) { renderAdminAnalytics(); renderAdminDevices(); }
     }
 
     function renderAll() {
@@ -8135,6 +8154,8 @@
       authListenerAttached = true;
       fbAuth.onAuthStateChanged(async (u) => {
         if (!u) return;
+        const devOk = await enforceSingleDevice(u);
+        if (!devOk) return;
         const alreadyIn = !!state.user && state.user.uid === u.uid;
         state.user = {
           uid: u.uid,
@@ -8175,98 +8196,50 @@
     }
 
     // Event Listeners
-    let pendingOtp = null;
-    let pendingUser = null;
-
-    function generateOtp() {
-      pendingOtp = String(Math.floor(100000 + Math.random() * 900000));
-      $('otp-preview-code').textContent = pendingOtp;
-      $('otp-input').value = '';
-    }
-
     $('google-login-btn').addEventListener('click', async () => {
-      if (isFirebaseReady && fbAuth) {
-        try {
-          const provider = new firebase.auth.GoogleAuthProvider();
-          const result = await fbAuth.signInWithPopup(provider);
-          const u = result.user;
-          state.user = {
-            uid: u.uid,
-            name: u.displayName || $('login-name-input').value.trim() || u.email.split('@')[0],
-            email: u.email,
-            photoURL: u.photoURL || '',
-          };
-          if (u.email === OWNER_EMAIL) state.adminUnlocked = true;
-          saveState();
-          // Load existing progress from Firestore if present
-          try {
-            const snap = await fbDb.collection('users').doc(u.uid).get();
-            if (snap.exists) {
-              const d = snap.data();
-              if (Array.isArray(d.completedFiles)) state.completedFiles = d.completedFiles;
-            if (Array.isArray(d.bookmarkedFiles)) state.bookmarkedFiles = d.bookmarkedFiles;
-            if (Array.isArray(d.bookmarkedQuestions)) state.bookmarkedQuestions = d.bookmarkedQuestions;
-              if (d.quizHistory && typeof d.quizHistory === 'object') state.quizHistory = d.quizHistory;
-              saveState();
-            }
-          } catch (e) {}
-          await syncUserToFirestore();
-          await loadContentFromFirestore();
-          await loadLiveLeaderboard(); loadLiveNotifications();
-          boot();
-          showToast(isAr() ? `تم تسجيل الدخول بنجاح بـ Google! مرحباً يا ${state.user.name}` : `Signed in with Google! Welcome, ${state.user.name}`, 'success');
-          return;
-        } catch (err) {
-          // Graceful fallback to OTP preview when domain is unauthorized or popups are blocked
-          const name = $('login-name-input').value.trim() || (isAr() ? 'طالب أمن سيبراني' : 'Cybersecurity Student');
-          const email = $('login-email-input').value.trim() || 'student@gmail.com';
-          pendingUser = { name, email };
-          generateOtp();
-          $('otp-sent-hint').textContent = isAr()
-            ? `تعذر فتح نافذة تسجيل Google الآن. أدخل رمز التحقق المرسل للحساب ${email} للمتابعة.`
-            : `Google sign-in popup was blocked. Enter the verification code for ${email} to continue.`;
-          $('login-step-1').classList.add('hidden');
-          $('login-step-2').classList.remove('hidden');
-          if (window.lucide) lucide.createIcons();
-          showToast(isAr() ? `رمز التحقق: ${pendingOtp}` : `Verification code: ${pendingOtp}`, 'info');
-          return;
-        }
-      }
-      const name = $('login-name-input').value.trim() || (isAr() ? 'طالب أمن سيبراني' : 'Cybersecurity Student');
-      const email = $('login-email-input').value.trim() || 'student@gmail.com';
-      pendingUser = { name, email };
-      generateOtp();
-      $('otp-sent-hint').textContent = isAr()
-        ? `تم إنشاء رمز تحقق للحساب ${email} للتأكد أنه حسابك قبل الدخول.`
-        : `Generated a verification code for ${email} to verify ownership before signing in.`;
-      $('login-step-1').classList.add('hidden');
-      $('login-step-2').classList.remove('hidden');
-      if (window.lucide) lucide.createIcons();
-      showToast(isAr() ? `رمز التحقق: ${pendingOtp}` : `Verification code: ${pendingOtp}`, 'info');
-    });
-
-    $('otp-back-btn').addEventListener('click', () => {
-      $('login-step-2').classList.add('hidden');
-      $('login-step-1').classList.remove('hidden');
-    });
-
-    $('otp-resend-btn').addEventListener('click', () => {
-      generateOtp();
-      showToast(isAr() ? `تم إرسال رمز جديد: ${pendingOtp}` : `New code sent: ${pendingOtp}`, 'info');
-    });
-
-    $('otp-verify-btn').addEventListener('click', () => {
-      const entered = $('otp-input').value.trim();
-      if (!entered || entered !== pendingOtp) {
-        showToast(isAr() ? 'رمز التحقق غير صحيح! حاول مرة أخرى.' : 'Invalid verification code. Please try again.', 'warn');
+      if (!isFirebaseReady || !fbAuth) {
+        showToast(isAr() ? 'خدمة تسجيل الدخول بـ Google غير متاحة حالياً.' : 'Google Sign-In unavailable.', 'warn');
         return;
       }
-      state.user = pendingUser;
-      saveState();
-      $('login-step-2').classList.add('hidden');
-      $('login-step-1').classList.remove('hidden');
-      boot();
-      showToast(isAr() ? `تم التحقق بنجاح! مرحباً يا ${state.user.name}` : `Verified! Welcome, ${state.user.name}`, 'success');
+      try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        const result = await fbAuth.signInWithPopup(provider);
+        const u = result.user;
+        const devOk = await enforceSingleDevice(u);
+        if (!devOk) return;
+        state.user = {
+          uid: u.uid,
+          name: u.displayName || $('login-name-input').value.trim() || u.email.split('@')[0],
+          email: u.email,
+          photoURL: u.photoURL || '',
+        };
+        if (u.email === OWNER_EMAIL) state.adminUnlocked = true;
+        saveState();
+        try {
+          const snap = await fbDb.collection('users').doc(u.uid).get();
+          if (snap.exists) {
+            const d = snap.data();
+            if (Array.isArray(d.completedFiles)) state.completedFiles = d.completedFiles;
+            if (Array.isArray(d.bookmarkedFiles)) state.bookmarkedFiles = d.bookmarkedFiles;
+            if (Array.isArray(d.bookmarkedQuestions)) state.bookmarkedQuestions = d.bookmarkedQuestions;
+            if (d.quizHistory && typeof d.quizHistory === 'object') state.quizHistory = d.quizHistory;
+            saveState();
+          }
+        } catch (e) {}
+        await syncUserToFirestore();
+        await loadContentFromFirestore();
+        await loadLiveLeaderboard();
+        loadLiveNotifications();
+        boot();
+        showToast(isAr() ? `تم تسجيل الدخول بنجاح بـ Google! مرحباً يا ${state.user.name}` : `Signed in with Google! Welcome, ${state.user.name}`, 'success');
+      } catch (err) {
+        const code = (err && err.code) || '';
+        let msg = isAr() ? 'تعذر تسجيل الدخول بحساب Google. حاول مرة أخرى أو استخدم البريد وكلمة المرور.' : 'Google sign-in failed. Please retry or use email and password.';
+        if (code === 'auth/popup-blocked') msg = isAr() ? 'المتصفح حجب نافذة تسجيل Google — اسمح بالنوافذ المنبثقة وحاول مرة أخرى.' : 'Popup blocked — please allow popups and try again.';
+        else if (code === 'auth/user-disabled') msg = isAr() ? 'تم تعطيل هذا الحساب من قِبل المشرف.' : 'This account has been disabled.';
+        else if (code === 'auth/popup-closed-by-user') msg = isAr() ? 'تم إغلاق نافذة تسجيل الدخول قبل الإكمال.' : 'Sign-in popup closed.';
+        showToast(msg, 'warn');
+      }
     });
 
     $('logout-btn').addEventListener('click', () => {
@@ -8391,9 +8364,14 @@
     });
 
     // Admin actions
-    $('admin-unlock-btn').addEventListener('click', () => {
-      if ($('admin-pin-input').value.trim() === '2026') {
+    $('admin-unlock-btn').addEventListener('click', async () => {
+      const entered = $('admin-pin-input').value.trim();
+      if (!entered) return;
+      const hash = await sha256Hex(entered);
+      const expected = await getActiveAdminHash();
+      if (hash === expected) {
         state.adminUnlocked = true;
+        $('admin-pin-input').value = '';
         renderAdmin();
         showToast(isAr() ? 'تم فتح لوحة المشرف' : 'Admin panel unlocked', 'success');
       } else {
@@ -8947,6 +8925,220 @@
         askAiAssistant(val);
       });
     }
+
+    // === SECURITY UPGRADES: SHA-256 ADMIN CODE, SINGLE-DEVICE LOCK, EMAIL/PASSWORD ===
+    const DEFAULT_ADMIN_HASH = '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
+    const DEVICE_KEY = 'cys_kfs_device_id';
+    const ADMIN_HASH_KEY = 'cys_kfs_admin_hash';
+
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(String(text || ''));
+      const buf = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function getActiveAdminHash() {
+      if (isFirebaseReady && fbDb) {
+        try {
+          const doc = await fbDb.collection('content').doc('security').get();
+          if (doc.exists && doc.data().adminHash) {
+            localStorage.setItem(ADMIN_HASH_KEY, doc.data().adminHash);
+            return doc.data().adminHash;
+          }
+        } catch (e) {}
+      }
+      return localStorage.getItem(ADMIN_HASH_KEY) || DEFAULT_ADMIN_HASH;
+    }
+
+    function getDeviceId() {
+      let id = localStorage.getItem(DEVICE_KEY);
+      if (!id) {
+        id = 'dev-' + Math.random().toString(36).slice(2) + '-' + Date.now().toString(36);
+        localStorage.setItem(DEVICE_KEY, id);
+      }
+      return id;
+    }
+
+    function getDeviceLabel() {
+      const ua = navigator.userAgent || '';
+      if (/iPhone/i.test(ua)) return 'iPhone';
+      if (/iPad/i.test(ua)) return 'iPad';
+      if (/Android/i.test(ua)) return 'Android';
+      if (/Windows/i.test(ua)) return 'Windows PC';
+      if (/Mac OS X|Macintosh/i.test(ua)) return 'Mac';
+      if (/Linux/i.test(ua)) return 'Linux';
+      return 'Browser';
+    }
+
+    async function enforceSingleDevice(fbUser) {
+      if (!fbUser || !isFirebaseReady || !fbDb) return true;
+      if (fbUser.email === OWNER_EMAIL) return true; // Owner exempt
+      const myDeviceId = getDeviceId();
+      try {
+        const ref = fbDb.collection('users').doc(fbUser.uid);
+        const snap = await ref.get();
+        if (snap.exists) {
+          const d = snap.data() || {};
+          if (d.activeDeviceId && d.activeDeviceId !== myDeviceId) {
+            try { await fbAuth.signOut(); } catch (e) {}
+            state.user = null;
+            state.adminUnlocked = false;
+            saveState();
+            $('app-shell').classList.add('hidden');
+            const aiW = $('ai-helper-wrapper'); if (aiW) aiW.classList.add('hidden');
+            $('login-screen').classList.remove('hidden');
+            showToast(
+              isAr()
+                ? 'هذا الحساب مرتبط بجهاز آخر بالفعل. كل حساب يعمل من جهاز واحد فقط — تواصل مع المشرف عبر واتساب (01055205659) لفك الارتباط.'
+                : 'This account is already bound to another device. Contact admin on WhatsApp (01055205659) to reset.',
+              'warn'
+            );
+            return false;
+          }
+        }
+        await ref.set({
+          activeDeviceId: myDeviceId,
+          activeDeviceLabel: getDeviceLabel(),
+          lastLoginAt: firebase.firestore.FieldValue.serverTimestamp(),
+        }, { merge: true });
+        return true;
+      } catch (e) {
+        return true;
+      }
+    }
+
+    async function renderAdminDevices() {
+      const box = $('admin-devices-list');
+      if (!box) return;
+      if (!isFirebaseReady || !fbDb) {
+        box.innerHTML = '<div class="text-slate-500 p-2">غير متصل بقاعدة البيانات حالياً.</div>';
+        return;
+      }
+      box.innerHTML = '<div class="text-slate-400 p-2">جاري تحميل قائمة الطلاب...</div>';
+      try {
+        const snap = await fbDb.collection('users').orderBy('xp', 'desc').limit(100).get();
+        if (snap.empty) {
+          box.innerHTML = '<div class="text-slate-500 p-2">لا يوجد طلاب مسجلين بعد.</div>';
+          return;
+        }
+        box.innerHTML = snap.docs.map((doc) => {
+          const d = doc.data() || {};
+          const dev = d.activeDeviceId ? (d.activeDeviceLabel || 'جهاز مرتبط') : 'غير مرتبط';
+          return (
+            '<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">' +
+              '<div class="min-w-0 flex-1">' +
+                '<div class="font-bold truncate">' + (d.name || d.email || doc.id) + '</div>' +
+                '<div class="text-[11px] text-slate-500 truncate" dir="ltr">' + (d.email || '') + ' • ' + dev + '</div>' +
+              '</div>' +
+              (d.activeDeviceId && d.email !== OWNER_EMAIL
+                ? '<button type="button" data-reset-device="' + doc.id + '" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 font-bold text-[11px] shrink-0 hover:bg-rose-100">فك الجهاز</button>'
+                : '<span class="text-[10px] text-slate-400 shrink-0">' + (d.email === OWNER_EMAIL ? 'المالك' : 'متاح') + '</span>') +
+            '</div>'
+          );
+        }).join('');
+      } catch (e) {
+        box.innerHTML = '<div class="text-rose-500 p-2">تعذر تحميل القائمة. تأكد من تسجيل الدخول بحساب المالك.</div>';
+      }
+    }
+
+    // Email & Password Sign-In / Sign-Up
+    async function handleEmailAuth(isSignUp) {
+      if (!isFirebaseReady || !fbAuth) {
+        showToast(isAr() ? 'خدمة تسجيل الدخول غير متاحة حالياً.' : 'Auth service unavailable.', 'warn');
+        return;
+      }
+      const email = ($('login-email-input').value || '').trim();
+      const password = ($('login-password-input').value || '').trim();
+      const name = ($('login-name-input').value || '').trim();
+      if (!email || !password) {
+        showToast(isAr() ? 'اكتب البريد الإلكتروني وكلمة المرور.' : 'Enter email and password.', 'warn');
+        return;
+      }
+      if (isSignUp && password.length < 6) {
+        showToast(isAr() ? 'كلمة المرور لازم تكون 6 أحرف أو أرقام على الأقل.' : 'Password must be at least 6 characters.', 'warn');
+        return;
+      }
+      try {
+        const cred = isSignUp
+          ? await fbAuth.createUserWithEmailAndPassword(email, password)
+          : await fbAuth.signInWithEmailAndPassword(email, password);
+        const u = cred.user;
+        if (isSignUp && name) {
+          try { await u.updateProfile({ displayName: name }); } catch (e) {}
+        }
+        const ok = await enforceSingleDevice(u);
+        if (!ok) return;
+        state.user = {
+          uid: u.uid,
+          name: name || u.displayName || email.split('@')[0],
+          email: u.email,
+          photoURL: u.photoURL || '',
+        };
+        if (u.email === OWNER_EMAIL) state.adminUnlocked = true;
+        saveState();
+        await syncUserToFirestore();
+        await loadContentFromFirestore();
+        await loadLiveLeaderboard();
+        loadLiveNotifications();
+        enterPortalUI();
+        applyThemeAndLang();
+        switchTab('dashboard');
+        showToast(isAr() ? ('مرحباً يا ' + state.user.name) : ('Welcome, ' + state.user.name), 'success');
+      } catch (err) {
+        const code = (err && err.code) || '';
+        let msg = isAr() ? 'تعذر تسجيل الدخول، تأكد من البيانات.' : 'Sign-in failed.';
+        if (code === 'auth/wrong-password' || code === 'auth/invalid-credential') msg = isAr() ? 'البريد الإلكتروني أو كلمة المرور غير صحيحة.' : 'Incorrect email or password.';
+        else if (code === 'auth/email-already-in-use') msg = isAr() ? 'هذا البريد مسجل بالفعل — اضغط «دخول بالبريد».' : 'Email already registered — click Sign In.';
+        else if (code === 'auth/user-not-found') msg = isAr() ? 'الحساب غير موجود — اضغط «إنشاء حساب جديد».' : 'Account not found — create a new account.';
+        else if (code === 'auth/operation-not-allowed') msg = isAr() ? 'يجب تفعيل Email/Password من Firebase Authentication أولاً.' : 'Enable Email/Password in Firebase Console first.';
+        else if (code === 'auth/user-disabled') msg = isAr() ? 'تم تعطيل هذا الحساب من قِبل المشرف.' : 'This account has been disabled.';
+        showToast(msg, 'warn');
+      }
+    }
+
+    const emailSignInBtn = $('email-signin-btn');
+    if (emailSignInBtn) emailSignInBtn.addEventListener('click', () => handleEmailAuth(false));
+    const emailSignUpBtn = $('email-signup-btn');
+    if (emailSignUpBtn) emailSignUpBtn.addEventListener('click', () => handleEmailAuth(true));
+
+    document.addEventListener('click', async (e) => {
+      if (e.target.closest('#refresh-devices-btn')) {
+        renderAdminDevices();
+        return;
+      }
+      const rd = e.target.closest('[data-reset-device]');
+      if (rd) {
+        const uid = rd.getAttribute('data-reset-device');
+        if (!isFirebaseReady || !fbDb) return;
+        try {
+          await fbDb.collection('users').doc(uid).set({ activeDeviceId: '', activeDeviceLabel: '' }, { merge: true });
+          showToast(isAr() ? 'تم فك ارتباط الجهاز — يقدر الطالب يسجل من جهاز جديد الآن.' : 'Device reset successfully.', 'success');
+          renderAdminDevices();
+        } catch (err) {
+          showToast(isAr() ? 'تعذر فك الجهاز. تأكد من قواعد Firestore للمالك.' : 'Failed to reset device.', 'warn');
+        }
+        return;
+      }
+      if (e.target.closest('#save-admin-code-btn')) {
+        const newCode = ($('new-admin-code-input').value || '').trim();
+        if (newCode.length < 4) {
+          showToast(isAr() ? 'الكود الجديد لازم يكون 4 أحرف أو أرقام على الأقل.' : 'Admin code must be at least 4 characters.', 'warn');
+          return;
+        }
+        const hash = await sha256Hex(newCode);
+        localStorage.setItem(ADMIN_HASH_KEY, hash);
+        $('new-admin-code-input').value = '';
+        if (isFirebaseReady && fbDb && state.user && state.user.email === OWNER_EMAIL) {
+          try {
+            await fbDb.collection('content').doc('security').set({ adminHash: hash, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+            showToast(isAr() ? 'تم تغيير كود المشرف وحفظه مشفّراً بنجاح ✓' : 'Admin code updated securely ✓', 'success');
+            return;
+          } catch (err) {}
+        }
+        showToast(isAr() ? 'تم حفظ الكود الجديد محلياً (سجّل بحساب المالك لمزامنته للجميع).' : 'Saved locally.', 'info');
+        return;
+      }
+    });
 
     boot();
   </script>
