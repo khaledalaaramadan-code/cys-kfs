@@ -7302,10 +7302,11 @@
           if ((parsed.contentVersion || 0) < CONTENT_VERSION) {
             mergedData.quizzes = structuredClone(DEFAULT_DATA.quizzes);
           }
+          const validUser = (parsed.user && parsed.user.uid) ? parsed.user : null;
           return {
             lang: parsed.lang || 'ar',
             theme: parsed.theme || 'light',
-            user: parsed.user || null,
+            user: validUser,
             completedFiles: Array.isArray(parsed.completedFiles) ? parsed.completedFiles : [],
             bookmarkedFiles: Array.isArray(parsed.bookmarkedFiles) ? parsed.bookmarkedFiles : [],
             bookmarkedQuestions: Array.isArray(parsed.bookmarkedQuestions) ? parsed.bookmarkedQuestions : [],
@@ -7313,7 +7314,7 @@
             notifications: (parsed.contentVersion || 0) < CONTENT_VERSION ? getDefaultNotifs() : (Array.isArray(parsed.notifications) ? parsed.notifications : getDefaultNotifs()),
             data: mergedData,
             contentVersion: CONTENT_VERSION,
-            adminUnlocked: !!(parsed.user && parsed.user.email === OWNER_EMAIL),
+            adminUnlocked: !!(validUser && validUser.email === OWNER_EMAIL),
           };
         }
       } catch (e) {}
@@ -8149,7 +8150,18 @@
       if (authListenerAttached || !isFirebaseReady || !fbAuth) return;
       authListenerAttached = true;
       fbAuth.onAuthStateChanged(async (u) => {
-        if (!u) return;
+        if (!u) {
+          // Kick out any stale/unauthorized local session without real Firebase Auth
+          if (state.user) {
+            state.user = null;
+            state.adminUnlocked = false;
+            saveState();
+            $('app-shell').classList.add('hidden');
+            const aiW = $('ai-helper-wrapper'); if (aiW) aiW.classList.add('hidden');
+            $('login-screen').classList.remove('hidden');
+          }
+          return;
+        }
         const devOk = await enforceSingleDevice(u);
         if (!devOk) return;
         const alreadyIn = !!state.user && state.user.uid === u.uid;
