@@ -406,10 +406,7 @@
                 <div id="runner-subtitle" class="text-xs text-slate-500"></div>
               </div>
               <div class="flex items-center gap-3">
-                <button id="toggle-timer-btn" title="تفعيل/إيقاف المؤقت" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 text-cyan-400 font-mono text-xs font-bold hover:bg-slate-800 transition">
-                  <i data-lucide="timer" class="w-3.5 h-3.5"></i>
-                  <span id="runner-timer">00:00</span>
-                </button>
+
                 <button id="exit-quiz-btn" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="exitQuiz">خروج</button>
               </div>
             </div>
@@ -7781,7 +7778,6 @@
               <h4 class="font-extrabold text-sm lg:text-base">${isAr() ? q.titleAr : q.titleEn}</h4>
               <div class="flex items-center gap-3 text-xs text-slate-500 mt-2">
                 <span class="inline-flex items-center gap-1"><i data-lucide="help-circle" class="w-3.5 h-3.5"></i> ${q.questions.length} ${t('questionsLabel')}</span>
-                <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> ${q.durationMin} ${t('minsLabel')}</span>
               </div>
             </div>
             <div class="space-y-2">
@@ -7852,8 +7848,8 @@
 
       $('runner-title').textContent = isAr() ? currentQuiz.titleAr : currentQuiz.titleEn;
       $('runner-subtitle').textContent = isAr()
-        ? `${currentQuiz.questions.length} أسئلة • ${currentQuiz.durationMin} دقائق`
-        : `${currentQuiz.questions.length} questions • ${currentQuiz.durationMin} min`;
+        ? `${currentQuiz.questions.length} أسئلة`
+        : `${currentQuiz.questions.length} questions`;
 
       clearInterval(quizTimerInterval);
       updateTimerText();
@@ -7872,7 +7868,7 @@
     function updateTimerText() {
       const m = String(Math.floor(Math.max(0, quizSecondsLeft) / 60)).padStart(2, '0');
       const s = String(Math.max(0, quizSecondsLeft) % 60).padStart(2, '0');
-      $('runner-timer').textContent = `${m}:${s}`;
+      const rt = $('runner-timer'); if (rt) rt.textContent = '';
     }
 
     function renderQuizQuestion() {
@@ -8191,7 +8187,10 @@
       }
       applyThemeAndLang();
       switchTab('dashboard');
-      if (state.user && state.user.uid) { loadContentFromFirestore(); loadLiveLeaderboard(); loadLiveNotifications(); }
+      if (state.user && state.user.uid) {
+        enforceSingleDevice(state.user);
+        loadContentFromFirestore(); loadLiveLeaderboard(); loadLiveNotifications();
+      }
       attachAutoLoginListener();
     }
 
@@ -8445,7 +8444,7 @@
     });
 
     // === UPGRADE HELPERS: BOOKMARKS, RETRY WRONG, TIMER TOGGLE, ANNOUNCEMENTS, PWA ===
-    let timerEnabled = true;
+    let timerEnabled = false;
 
     function toggleBookmarkFile(fileId) {
       if (!Array.isArray(state.bookmarkedFiles)) state.bookmarkedFiles = [];
@@ -8515,12 +8514,7 @@
       clearInterval(quizTimerInterval);
       timerEnabled = true;
       updateTimerUI();
-      quizTimerInterval = setInterval(() => {
-        if (!timerEnabled) return;
-        quizSecondsLeft = Math.max(0, quizSecondsLeft - 1);
-        updateTimerUI();
-        if (quizSecondsLeft === 0) finishQuiz();
-      }, 1000);
+      // Timer disabled: students solve at their own pace.
       renderQuizQuestion();
       if (window.lucide) lucide.createIcons();
     }
@@ -9137,6 +9131,12 @@
         }
         showToast(isAr() ? 'تم حفظ الكود الجديد محلياً (سجّل بحساب المالك لمزامنته للجميع).' : 'Saved locally.', 'info');
         return;
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && state.user && state.user.uid) {
+        enforceSingleDevice(state.user);
       }
     });
 
