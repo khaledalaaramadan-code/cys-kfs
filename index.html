@@ -7364,24 +7364,27 @@
     async function loadLiveLeaderboard() {
       if (!isFirebaseReady || !fbDb) return;
       try {
-        const snap = await fbDb.collection('users').orderBy('xp', 'desc').limit(100).get();
+        const snap = await fbDb.collection('users').limit(300).get();
         const rows = [];
         snap.forEach((doc) => {
-          const d = doc.data();
+          const d = doc.data() || {};
           rows.push({
             uid: doc.id,
-            name: d.name || d.email || 'Student',
-            files: d.filesCount || 0,
-            avg: d.avgScore || 0,
-            xp: d.xp || 0,
+            name: d.name || (d.email ? d.email.split('@')[0] : 'Student'),
+            files: Number(d.filesCount) || (Array.isArray(d.completedFiles) ? d.completedFiles.length : 0),
+            avg: Number(d.avgScore) || 0,
+            xp: Number(d.xp) || 0,
           });
         });
+        rows.sort((a, b) => (b.xp - a.xp) || (b.files - a.files) || a.name.localeCompare(b.name));
         if (rows.length > 0) {
           livePeers = rows;
           renderLeaderboard();
           renderDashboard();
         }
-      } catch (e) {}
+      } catch (e) {
+        console.warn('Leaderboard load error:', e);
+      }
     }
 
     async function loadContentFromFirestore() {
