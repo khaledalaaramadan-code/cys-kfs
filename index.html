@@ -650,9 +650,36 @@
             <div class="text-[10px] text-cyan-200/80 truncate" data-i18n="aiSubtitle">يشرحلك أي جزء أو سؤال من مواد الترم</div>
           </div>
         </div>
-        <button id="ai-helper-close" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="ai-clear-chat-btn" type="button" title="محادثة جديدة" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          </button>
+          <button id="ai-settings-btn" type="button" title="إعدادات Gemini" class="hidden p-1.5 rounded-lg hover:bg-white/10 text-slate-300">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+          </button>
+          <button id="ai-helper-close" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Gemini API Settings -->
+      <div id="ai-settings-panel" class="hidden px-3 py-2.5 bg-slate-900 text-slate-100 border-b border-slate-700 space-y-2 text-[11px] shrink-0">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-cyan-300" data-i18n="aiGeminiTitle">ربط Gemini المخصص لـ CYS-KFS</span>
+          <span id="ai-mode-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300">Local</span>
+        </div>
+        <p class="text-[10px] text-slate-400 leading-relaxed" data-i18n="aiGeminiHint">
+          يُحفظ المفتاح في متصفحك فقط (لا يُرفع أبداً على GitHub). احصل عليه مجاناً من Google AI Studio.
+        </p>
+        <input id="ai-gemini-key-input" type="password" dir="ltr" placeholder="AIza... (Gemini API Key)"
+               class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] text-white focus:outline-none focus:ring-1 focus:ring-cyan-400" />
+        <input id="ai-gemini-proxy-input" type="url" dir="ltr" placeholder="Optional Worker/Proxy URL (https://...)"
+               class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] text-white focus:outline-none focus:ring-1 focus:ring-cyan-400" />
+        <div class="flex items-center justify-between gap-2">
+          <button id="ai-gemini-save-btn" type="button" class="flex-1 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold transition" data-i18n="aiGeminiSave">حفظ وتفعيل Gemini</button>
+          <button id="ai-gemini-clear-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/60 text-slate-300 font-bold transition" data-i18n="aiGeminiClear">مسح</button>
+        </div>
       </div>
 
       <!-- Messages -->
@@ -801,6 +828,10 @@
         aiInputPh: 'اكتب السؤال أو المفهوم اللي عايز شرحه...',
         driveUrlPh: 'رابط التحميل المباشر من Google Drive',
         logoutTitle: 'تسجيل الخروج',
+        aiGeminiTitle: 'ربط Gemini المخصص لـ CYS-KFS',
+        aiGeminiHint: 'يُحفظ المفتاح في متصفحك فقط (لا يُرفع أبداً على GitHub). احصل عليه مجاناً من Google AI Studio.',
+        aiGeminiSave: 'حفظ وتفعيل Gemini',
+        aiGeminiClear: 'مسح',
       },
       en: {
         appName: 'CYS-KFS',
@@ -918,6 +949,10 @@
         aiInputPh: 'Ask about any concept or question...',
         driveUrlPh: 'Direct Google Drive download link',
         logoutTitle: 'Sign out',
+        aiGeminiTitle: 'Connect Gemini for CYS-KFS',
+        aiGeminiHint: 'Saved only in your browser (never uploaded to GitHub). Get a free key from Google AI Studio.',
+        aiGeminiSave: 'Save & Enable Gemini',
+        aiGeminiClear: 'Clear',
       }
     };
 
@@ -9220,24 +9255,140 @@
       return parts.join('');
     }
 
+    const DEFAULT_GEMINI_PROXY = 'https://cys-kfs-ai.khaledalaaramadan.workers.dev';
+    const GEMINI_KEY_STORAGE = 'cys_kfs_gemini_key_v1';
+    const GEMINI_PROXY_STORAGE = 'cys_kfs_gemini_proxy_v1';
+    let aiChatHistory = [];
+
+    function getGeminiConfig() {
+      return {
+        apiKey: (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim(),
+        proxyUrl: (localStorage.getItem(GEMINI_PROXY_STORAGE) || '').trim() || DEFAULT_GEMINI_PROXY,
+      };
+    }
+
+    function updateAiModeBadge() {
+      const badge = $('ai-mode-badge');
+      if (!badge) return;
+      const { apiKey, proxyUrl } = getGeminiConfig();
+      if (proxyUrl || apiKey) {
+        badge.textContent = 'Gemini Active';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+      } else {
+        badge.textContent = isAr() ? 'بنك الأسئلة المحلي' : 'Local Bank';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300';
+      }
+    }
+
+    function buildCurriculumContext(queryRaw) {
+      const nq = normAr(queryRaw || '');
+      const stop = new Set(['ما', 'هو', 'هي', 'في', 'من', 'علي', 'على', 'الي', 'إلى', 'عن', 'او', 'أو', 'ايه', 'إيه', 'شرح', 'اشرح', 'اشرحلي', 'معني', 'معنى', 'كيف', 'ازاي', 'لماذا', 'ليه', 'the', 'is', 'are', 'of', 'in', 'to', 'what', 'how', 'why', 'explain', 'define']);
+      const tokens = nq.split(/[\s,،.?!:;()\[\]\/]+/).filter((w) => w.length >= 2 && !stop.has(w)).map((w) => w.startsWith('ال') && w.length > 4 ? w.slice(2) : w);
+      if (!tokens.length || !state.data || !Array.isArray(state.data.quizzes)) return '';
+      const scored = [];
+      for (const qz of state.data.quizzes) {
+        for (const q of (qz.questions || [])) {
+          const hay = normAr((q.promptAr || '') + ' ' + (q.promptEn || '') + ' ' + (q.explainAr || '') + ' ' + (q.explainEn || ''));
+          let sc = 0;
+          for (const t of tokens) { if (hay.includes(t)) sc += (t.length >= 4 ? 2 : 1); }
+          if (sc > 0) scored.push({ sc, course: qz.titleAr || qz.titleEn || '', q });
+        }
+      }
+      scored.sort((a, b) => b.sc - a.sc);
+      const top = scored.slice(0, 3);
+      if (!top.length) return '';
+      return top.map((it, idx) => {
+        const prompt = (it.q.promptAr || it.q.promptEn || '').slice(0, 260);
+        const exp = (it.q.explainAr || it.q.explainEn || it.q.modelAnswerAr || '').slice(0, 260);
+        return `${idx + 1}. [${it.course}] Q: ${prompt}\nModel Answer: ${exp}`;
+      }).join('\n\n');
+    }
+
+    async function callGeminiForCysKfs(question) {
+      const { apiKey, proxyUrl } = getGeminiConfig();
+      const ctx = buildCurriculumContext(question);
+      const langInstruction = isAr()
+        ? 'أجب بالعربية الواضحة البسيطة (أسلوب مصري جامعي مفهوم) مع إبقاء المصطلحات التقنية الإنجليزية كما هي.'
+        : 'Answer in clear, concise academic English.';
+      const systemText = [
+        'You are "مساعد المذاكرة" (Study Assistant), a custom AI tutor built strictly for CYS-KFS: Year 1 Semester 1 Cybersecurity Department, Kafr El-Sheikh University (Egypt).',
+        'Courses: Intro to Cybersecurity, Cybercrime & Egyptian Law 175/2018, Discrete Mathematics, Logic Design, Physics 1, Math 1.',
+        langInstruction,
+        'Be exam-focused, structured with short bullets when helpful, step-by-step for math/physics/logic problems, and never invent fake citations or laws.',
+        ctx ? ('Relevant excerpts from the CYS-KFS question bank:\n' + ctx) : ''
+      ].filter(Boolean).join('\n');
+
+      const contents = [
+        ...aiChatHistory.slice(-6),
+        { role: 'user', parts: [{ text: question }] }
+      ];
+
+      const body = {
+        systemInstruction: { parts: [{ text: systemText }] },
+        contents,
+        generationConfig: { temperature: 0.4, maxOutputTokens: 900 }
+      };
+
+      const url = proxyUrl
+        ? proxyUrl
+        : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const text = (data?.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
+      if (!text) throw new Error('Empty response');
+      aiChatHistory.push({ role: 'user', parts: [{ text: question }] });
+      aiChatHistory.push({ role: 'model', parts: [{ text }] });
+      return text;
+    }
+
     function openAiPanel() {
       const panel = $('ai-helper-panel');
       if (!panel) return;
       panel.classList.remove('hidden');
+      updateAiModeBadge();
       const box = $('ai-chat-messages');
       if (box && !box.children.length) {
+        const { apiKey, proxyUrl } = getGeminiConfig();
+        const geminiOn = !!(apiKey || proxyUrl);
         appendAiMsg('bot', aiFormatText(isAr()
-          ? 'أهلاً بيك في **مساعد المذاكرة** 👋\nاكتب أي مصطلح أو سؤال من الـ 6 مواد (أو اضغط **«اشرحلي»** جوه أي اختبار) وهشرحهولك فوراً بدون ما الصفحة تعمل إعادة تحميل.'
-          : 'Welcome to **Study Assistant** 👋\nAsk about any concept or question across all 6 courses (or tap **Explain** inside any quiz).'));
+          ? 'أهلاً بيك في **مساعد المذاكرة الذكي** 👋\nاسألني في أي مادة من الـ 6 مواد أو اطلب شرح سؤال أو مثال أو حل خطوة بخطوة، وهنتكلم معاك عادي وأشرحلك ببساطة.'
+          : 'Welcome to **Study Assistant** 👋\nAsk me about any of your 6 courses, request examples, or walk through problems step by step.'));
       }
       if (window.lucide) lucide.createIcons();
     }
 
-    function askAiAssistant(text) {
+    async function askAiAssistant(text) {
       const q = (text || '').trim();
       if (!q) return;
       openAiPanel();
       appendAiMsg('user', aiEscapeHtml(q));
+      const { apiKey, proxyUrl } = getGeminiConfig();
+      if (apiKey || proxyUrl) {
+        const box = $('ai-chat-messages');
+        const typing = document.createElement('div');
+        typing.className = 'flex justify-start';
+        typing.innerHTML = '<div class="max-w-[85%] px-3 py-2 rounded-2xl rounded-tl-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 text-[11px] animate-pulse">' + (isAr() ? 'جاري التفكير عبر Gemini...' : 'Thinking with Gemini...') + '</div>';
+        if (box) { box.appendChild(typing); box.scrollTop = box.scrollHeight; }
+        try {
+          const reply = await callGeminiForCysKfs(q);
+          typing.remove();
+          appendAiMsg('bot', aiFormatText(reply));
+        } catch (err) {
+          typing.remove();
+          const warn = isAr()
+            ? '<div class="text-[10px] text-amber-600 dark:text-amber-400 mb-1.5 font-semibold">⚠️ تم استخدام بنك الأسئلة المحلي مؤقتاً:</div>'
+            : '<div class="text-[10px] text-amber-600 dark:text-amber-400 mb-1.5 font-semibold">⚠️ Gemini unavailable right now, falling back to local Q&A bank:</div>';
+          appendAiMsg('bot', warn + buildAiReply(q));
+        }
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
       setTimeout(() => {
         appendAiMsg('bot', buildAiReply(q));
         if (window.lucide) lucide.createIcons();
@@ -9263,6 +9414,44 @@
         const panel = $('ai-helper-panel');
         if (panel && !panel.classList.contains('hidden')) panel.classList.add('hidden');
         else openAiPanel();
+        return;
+      }
+      if (e.target.closest('#ai-settings-btn')) {
+        const sp = $('ai-settings-panel');
+        if (sp) {
+          sp.classList.toggle('hidden');
+          const { apiKey, proxyUrl } = getGeminiConfig();
+          if ($('ai-gemini-key-input')) $('ai-gemini-key-input').value = apiKey;
+          if ($('ai-gemini-proxy-input')) $('ai-gemini-proxy-input').value = proxyUrl;
+          updateAiModeBadge();
+        }
+        return;
+      }
+      if (e.target.closest('#ai-gemini-save-btn')) {
+        const k = ($('ai-gemini-key-input')?.value || '').trim();
+        const p = ($('ai-gemini-proxy-input')?.value || '').trim();
+        if (k) localStorage.setItem(GEMINI_KEY_STORAGE, k); else localStorage.removeItem(GEMINI_KEY_STORAGE);
+        if (p) localStorage.setItem(GEMINI_PROXY_STORAGE, p); else localStorage.removeItem(GEMINI_PROXY_STORAGE);
+        updateAiModeBadge();
+        const sp = $('ai-settings-panel');
+        if (sp) sp.classList.add('hidden');
+        showToast(isAr() ? ((k || p) ? 'تم تفعيل Gemini داخل مساعد المذاكرة ✅' : 'تم التحويل لبنك الأسئلة المحلي') : ((k || p) ? 'Gemini enabled in Study Assistant' : 'Switched to local Q&A bank'), 'success');
+        return;
+      }
+      if (e.target.closest('#ai-gemini-clear-btn')) {
+        localStorage.removeItem(GEMINI_KEY_STORAGE);
+        localStorage.removeItem(GEMINI_PROXY_STORAGE);
+        if ($('ai-gemini-key-input')) $('ai-gemini-key-input').value = '';
+        if ($('ai-gemini-proxy-input')) $('ai-gemini-proxy-input').value = '';
+        updateAiModeBadge();
+        showToast(isAr() ? 'تم مسح إعدادات Gemini' : 'Gemini settings cleared', 'info');
+        return;
+      }
+      if (e.target.closest('#ai-clear-chat-btn')) {
+        aiChatHistory = [];
+        const box = $('ai-chat-messages');
+        if (box) box.innerHTML = '';
+        openAiPanel();
         return;
       }
       if (e.target.closest('#ai-helper-close')) {
