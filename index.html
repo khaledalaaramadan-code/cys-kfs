@@ -101,7 +101,7 @@
       <div class="space-y-3 mb-6">
         <div>
           <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1" data-i18n="studentNameLabel">اسم الطالب (كما سيظهر في الترتيب)</label>
-          <input id="login-name-input" type="text" data-i18n-placeholder="loginNamePh" placeholder="اكتب اسمك الكامل" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+          <input id="login-name-input" type="text" placeholder="اكتب اسمك الكامل" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1" data-i18n="googleEmailLabel">البريد الإلكتروني</label>
@@ -115,16 +115,16 @@
 
       <div id="login-step-1" class="space-y-2.5">
         <div class="grid grid-cols-2 gap-2">
-          <button id="email-signin-btn" type="button" data-i18n="emailSignInBtn" class="py-2.5 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition shadow">
+          <button id="email-signin-btn" type="button" class="py-2.5 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition shadow">
             دخول بالبريد
           </button>
-          <button id="email-signup-btn" type="button" data-i18n="emailSignUpBtn" class="py-2.5 px-3 rounded-xl border border-cyan-500/50 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-50 dark:hover:bg-cyan-950/50 font-bold text-xs transition">
+          <button id="email-signup-btn" type="button" class="py-2.5 px-3 rounded-xl border border-cyan-500/50 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-50 dark:hover:bg-cyan-950/50 font-bold text-xs transition">
             إنشاء حساب جديد
           </button>
         </div>
         <div class="flex items-center gap-2 text-[11px] text-slate-400 py-0.5">
           <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
-          <span data-i18n="orDivider">أو</span>
+          <span>أو</span>
           <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
         </div>
         <button id="google-login-btn" class="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 font-bold text-sm transition shadow-lg">
@@ -230,7 +230,7 @@
               <div id="user-name-display" class="text-xs font-bold text-white truncate">طالب</div>
               <div id="user-email-display" class="text-[11px] text-slate-400 truncate" dir="ltr">student@gmail.com</div>
             </div>
-            <button id="logout-btn" data-i18n-title="logoutTitle" title="تسجيل الخروج" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition">
+            <button id="logout-btn" title="تسجيل الخروج" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition">
               <i data-lucide="log-out" class="w-4 h-4"></i>
             </button>
           </div>
@@ -440,8 +440,8 @@
               <table class="w-full text-sm">
                 <thead class="bg-slate-50 dark:bg-slate-950 text-slate-500 dark:text-slate-400 text-xs">
                   <tr>
-                    <th class="px-4 py-3 text-start font-bold" data-i18n="colRank">الترتيب</th>
-                    <th class="px-4 py-3 text-start font-bold" data-i18n="colStudent">الطالب</th>
+                    <th class="px-4 py-3 text-right font-bold" data-i18n="colRank">الترتيب</th>
+                    <th class="px-4 py-3 text-right font-bold" data-i18n="colStudent">الطالب</th>
                     <th class="px-4 py-3 text-center font-bold" data-i18n="colFiles">الملفات</th>
                     <th class="px-4 py-3 text-center font-bold" data-i18n="colAvg">المتوسط</th>
                     <th class="px-4 py-3 text-center font-bold" data-i18n="colXP">النقاط (XP)</th>
@@ -502,12 +502,12 @@
             <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3">
               <h3 class="font-bold text-sm flex items-center gap-2">
                 <i data-lucide="key-round" class="w-4 h-4 text-amber-500"></i>
-                <span data-i18n="adminCodeTitle">تغيير كود المشرف</span>
+                <span>تغيير كود المشرف</span>
               </h3>
-              <p class="text-xs text-slate-500" data-i18n="adminCodeDesc">يُحفظ الكود مشفّراً (SHA-256) في قاعدة البيانات ولن يظهر أبداً في كود الموقع.</p>
+              <p class="text-xs text-slate-500">يُحفظ الكود مشفّراً (SHA-256) في قاعدة البيانات ولن يظهر أبداً في كود الموقع.</p>
               <div class="flex flex-col sm:flex-row gap-2">
-                <input id="new-admin-code-input" type="password" data-i18n-placeholder="adminCodePh" placeholder="أدخل كود المشرف الجديد (4 أحرف أو أرقام على الأقل)" class="flex-1 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
-                <button id="save-admin-code-btn" type="button" data-i18n="saveAdminCodeBtn" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">حفظ الكود الجديد</button>
+                <input id="new-admin-code-input" type="password" placeholder="أدخل كود المشرف الجديد (4 أحرف أو أرقام على الأقل)" class="flex-1 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                <button id="save-admin-code-btn" type="button" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">حفظ الكود الجديد</button>
               </div>
             </div>
 
@@ -516,9 +516,9 @@
               <div class="flex items-center justify-between gap-2">
                 <h3 class="font-bold text-sm flex items-center gap-2">
                   <i data-lucide="smartphone" class="w-4 h-4 text-cyan-500"></i>
-                  <span data-i18n="deviceMgrTitle">إدارة أجهزة الطلاب (جهاز واحد لكل حساب)</span>
+                  <span>إدارة أجهزة الطلاب (جهاز واحد لكل حساب)</span>
                 </h3>
-                <button id="refresh-devices-btn" type="button" data-i18n="refreshBtn" class="text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline">تحديث</button>
+                <button id="refresh-devices-btn" type="button" class="text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline">تحديث</button>
               </div>
               <div id="admin-devices-list" class="space-y-2 max-h-72 overflow-y-auto custom-scroll text-xs"></div>
             </div>
@@ -566,7 +566,7 @@
                   <option value="questions">بنك أسئلة / Question Bank</option>
                   <option value="lab">عملي / Lab</option>
                 </select>
-                <input id="new-file-url" type="url" dir="ltr" data-i18n-placeholder="driveUrlPh" placeholder="رابط التحميل المباشر من Google Drive" class="md:col-span-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+                <input id="new-file-url" type="url" dir="ltr" placeholder="رابط التحميل المباشر من Google Drive" class="md:col-span-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
               </div>
               <button id="add-file-btn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition" data-i18n="addFileBtn">إضافة للقائمة</button>
             </div>
@@ -627,85 +627,6 @@
       </div>
     </div>
   </div>
-
-    <!-- AI Study Assistant FAB & Drawer -->
-  <div id="ai-helper-wrapper" class="hidden">
-    <button id="ai-helper-fab" type="button"
-            aria-label="مساعد الذكاء الاصطناعي للمذاكرة"
-            class="fixed bottom-14 right-4 z-[46] flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-l from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white shadow-xl shadow-cyan-900/30 text-xs sm:text-sm font-bold transition active:scale-95">
-      <i data-lucide="bot" class="w-5 h-5"></i>
-      <span data-i18n="aiFabLabel">مساعد المذاكرة</span>
-    </button>
-
-    <div id="ai-helper-panel"
-         class="hidden fixed bottom-28 right-4 z-[48] w-[calc(100vw-2rem)] sm:w-96 h-[68vh] max-h-[540px] bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col overflow-hidden fade-up">
-      <!-- Header -->
-      <div class="px-4 py-3 bg-gradient-to-l from-slate-900 to-cyan-950 text-white flex items-center justify-between gap-2 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-8 h-8 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shrink-0">
-            <i data-lucide="bot" class="w-4 h-4"></i>
-          </div>
-          <div class="min-w-0">
-            <div class="text-xs font-extrabold truncate" data-i18n="aiTitle">مساعد المذاكرة الذكي</div>
-            <div class="text-[10px] text-cyan-200/80 truncate" data-i18n="aiSubtitle">يشرحلك أي جزء أو سؤال من مواد الترم</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-1 shrink-0">
-          <button id="ai-clear-chat-btn" type="button" title="محادثة جديدة" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-          </button>
-          <button id="ai-settings-btn" type="button" title="إعدادات Gemini" class="hidden p-1.5 rounded-lg hover:bg-white/10 text-slate-300">
-            <i data-lucide="settings" class="w-4 h-4"></i>
-          </button>
-          <button id="ai-helper-close" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Optional Gemini API Settings -->
-      <div id="ai-settings-panel" class="hidden px-3 py-2.5 bg-slate-900 text-slate-100 border-b border-slate-700 space-y-2 text-[11px] shrink-0">
-        <div class="flex items-center justify-between">
-          <span class="font-bold text-cyan-300" data-i18n="aiGeminiTitle">ربط Gemini المخصص لـ CYS-KFS</span>
-          <span id="ai-mode-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300">Local</span>
-        </div>
-        <p class="text-[10px] text-slate-400 leading-relaxed" data-i18n="aiGeminiHint">
-          يُحفظ المفتاح في متصفحك فقط (لا يُرفع أبداً على GitHub). احصل عليه مجاناً من Google AI Studio.
-        </p>
-        <input id="ai-gemini-key-input" type="password" dir="ltr" placeholder="AIza... (Gemini API Key)"
-               class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] text-white focus:outline-none focus:ring-1 focus:ring-cyan-400" />
-        <input id="ai-gemini-proxy-input" type="url" dir="ltr" placeholder="Optional Worker/Proxy URL (https://...)"
-               class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] text-white focus:outline-none focus:ring-1 focus:ring-cyan-400" />
-        <div class="flex items-center justify-between gap-2">
-          <button id="ai-gemini-save-btn" type="button" class="flex-1 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold transition" data-i18n="aiGeminiSave">حفظ وتفعيل Gemini</button>
-          <button id="ai-gemini-clear-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/60 text-slate-300 font-bold transition" data-i18n="aiGeminiClear">مسح</button>
-        </div>
-      </div>
-
-      <!-- Messages -->
-      <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50 dark:bg-slate-950/50 custom-scroll text-xs leading-relaxed"></div>
-
-      <!-- Quick Suggestions -->
-      <div class="px-3 py-2 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
-        <button type="button" data-ai-chip="CIA Triad" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">CIA Triad</button>
-        <button type="button" data-ai-chip="القانون 175" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">القانون 175</button>
-        <button type="button" data-ai-chip="Propositions" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">Propositions</button>
-        <button type="button" data-ai-chip="Logic Gates" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">Logic Gates</button>
-        <button type="button" data-ai-chip="Newton Laws" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">Newton Laws</button>
-        <button type="button" data-ai-chip="Domain" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">Domain</button>
-      </div>
-
-      <!-- Input -->
-      <div id="ai-chat-form" class="p-2.5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2 shrink-0">
-        <input id="ai-chat-input" type="text" data-i18n-placeholder="aiInputPh" placeholder="اكتب السؤال أو المفهوم اللي عايز شرحه..."
-               class="flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500" />
-        <button id="ai-chat-send-btn" type="button" class="p-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white transition shrink-0">
-          <i data-lucide="send" class="w-4 h-4"></i>
-        </button>
-      </div>
-    </div>
-  </div>
-
 
   <script>
     // =========================================================================
@@ -812,26 +733,6 @@
         verifyOtpBtn: 'تأكيد الدخول',
         resendOtp: 'إرسال رمز تحقق جديد',
         openInsideApp: 'فتح داخل التطبيق',
-        passwordLabel: 'كلمة المرور (للدخول بالبريد أو إنشاء حساب)',
-        backStep: 'رجوع',
-        downloadOpen: 'تحميل / فتح',
-        loginNamePh: 'اكتب اسمك الكامل',
-        emailSignInBtn: 'دخول بالبريد',
-        emailSignUpBtn: 'إنشاء حساب جديد',
-        orDivider: 'أو',
-        adminCodeTitle: 'تغيير كود المشرف',
-        adminCodeDesc: 'يُحفظ الكود مشفّراً (SHA-256) في قاعدة البيانات ولن يظهر أبداً في كود الموقع.',
-        adminCodePh: 'أدخل كود المشرف الجديد (4 أحرف أو أرقام على الأقل)',
-        saveAdminCodeBtn: 'حفظ الكود الجديد',
-        deviceMgrTitle: 'إدارة أجهزة الطلاب (جهاز واحد لكل حساب)',
-        refreshBtn: 'تحديث',
-        aiInputPh: 'اكتب السؤال أو المفهوم اللي عايز شرحه...',
-        driveUrlPh: 'رابط التحميل المباشر من Google Drive',
-        logoutTitle: 'تسجيل الخروج',
-        aiGeminiTitle: 'ربط Gemini المخصص لـ CYS-KFS',
-        aiGeminiHint: 'يُحفظ المفتاح في متصفحك فقط (لا يُرفع أبداً على GitHub). احصل عليه مجاناً من Google AI Studio.',
-        aiGeminiSave: 'حفظ وتفعيل Gemini',
-        aiGeminiClear: 'مسح',
       },
       en: {
         appName: 'CYS-KFS',
@@ -933,26 +834,6 @@
         verifyOtpBtn: 'Verify & Sign In',
         resendOtp: 'Send a new code',
         openInsideApp: 'Open in App',
-        passwordLabel: 'Password (for email sign-in or sign-up)',
-        backStep: 'Back',
-        downloadOpen: 'Download / Open',
-        loginNamePh: 'Enter your full name',
-        emailSignInBtn: 'Sign in with Email',
-        emailSignUpBtn: 'Create New Account',
-        orDivider: 'OR',
-        adminCodeTitle: 'Change Admin Code',
-        adminCodeDesc: 'Stored as a SHA-256 hash in the database and never exposed in the site source.',
-        adminCodePh: 'Enter new admin code (min 4 characters)',
-        saveAdminCodeBtn: 'Save New Code',
-        deviceMgrTitle: 'Student Device Manager (1 device per account)',
-        refreshBtn: 'Refresh',
-        aiInputPh: 'Ask about any concept or question...',
-        driveUrlPh: 'Direct Google Drive download link',
-        logoutTitle: 'Sign out',
-        aiGeminiTitle: 'Connect Gemini for CYS-KFS',
-        aiGeminiHint: 'Saved only in your browser (never uploaded to GitHub). Get a free key from Google AI Studio.',
-        aiGeminiSave: 'Save & Enable Gemini',
-        aiGeminiClear: 'Clear',
       }
     };
 
@@ -7364,27 +7245,24 @@
     async function loadLiveLeaderboard() {
       if (!isFirebaseReady || !fbDb) return;
       try {
-        const snap = await fbDb.collection('users').limit(300).get();
+        const snap = await fbDb.collection('users').orderBy('xp', 'desc').limit(100).get();
         const rows = [];
         snap.forEach((doc) => {
-          const d = doc.data() || {};
+          const d = doc.data();
           rows.push({
             uid: doc.id,
-            name: d.name || (d.email ? d.email.split('@')[0] : 'Student'),
-            files: Number(d.filesCount) || (Array.isArray(d.completedFiles) ? d.completedFiles.length : 0),
-            avg: Number(d.avgScore) || 0,
-            xp: Number(d.xp) || 0,
+            name: d.name || d.email || 'Student',
+            files: d.filesCount || 0,
+            avg: d.avgScore || 0,
+            xp: d.xp || 0,
           });
         });
-        rows.sort((a, b) => (b.xp - a.xp) || (b.files - a.files) || a.name.localeCompare(b.name));
         if (rows.length > 0) {
           livePeers = rows;
           renderLeaderboard();
           renderDashboard();
         }
-      } catch (e) {
-        console.warn('Leaderboard load error:', e);
-      }
+      } catch (e) {}
     }
 
     async function loadContentFromFirestore() {
@@ -7528,51 +7406,15 @@
         if (I18N[state.lang][key]) el.placeholder = I18N[state.lang][key];
       });
 
-      document.querySelectorAll('[data-i18n-title]').forEach((el) => {
-        const key = el.getAttribute('data-i18n-title');
-        if (I18N[state.lang][key]) el.title = I18N[state.lang][key];
-      });
-      document.title = isAr()
-        ? 'CYS-KFS — قسم الأمن السيبراني | جامعة كفر الشيخ'
-        : 'CYS-KFS — Cybersecurity Dept | Kafr El-Sheikh University';
-
-      // Align sidebar edge and closed drawer direction for RTL/LTR
+      // Align sidebar edge for RTL/LTR
       const sb = $('sidebar');
-      const overlay = $('sidebar-overlay');
-      const drawerIsOpen = overlay && !overlay.classList.contains('hidden');
       if (isAr()) {
         sb.classList.remove('left-0', '-translate-x-full');
-        sb.classList.add('right-0', 'lg:translate-x-0');
-        if (!drawerIsOpen) sb.classList.add('translate-x-full');
+        sb.classList.add('right-0');
+        if (!sb.classList.contains('lg:translate-x-0')) sb.classList.add('lg:translate-x-0');
       } else {
         sb.classList.remove('right-0', 'translate-x-full');
-        sb.classList.add('left-0', 'lg:translate-x-0');
-        if (!drawerIsOpen) sb.classList.add('-translate-x-full');
-      }
-
-      // Align notification dropdown inward so it never clips off-screen in LTR
-      const np = $('notif-panel');
-      if (np) {
-        if (isAr()) {
-          np.classList.remove('right-0');
-          np.classList.add('left-0');
-        } else {
-          np.classList.remove('left-0');
-          np.classList.add('right-0');
-        }
-      }
-
-      // Place AI Study Assistant on the side opposite the sidebar
-      const aiFab = $('ai-helper-fab');
-      const aiPanel = $('ai-helper-panel');
-      if (aiFab && aiPanel) {
-        if (isAr()) {
-          aiFab.classList.remove('right-4'); aiFab.classList.add('left-4');
-          aiPanel.classList.remove('right-4'); aiPanel.classList.add('left-4');
-        } else {
-          aiFab.classList.remove('left-4'); aiFab.classList.add('right-4');
-          aiPanel.classList.remove('left-4'); aiPanel.classList.add('right-4');
-        }
+        sb.classList.add('left-0');
       }
       renderAll();
     }
@@ -7932,12 +7774,7 @@
             <div>
               <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-semibold text-cyan-600 dark:text-cyan-400">${sub ? (isAr() ? sub.ar : sub.en) : ''}</span>
-                ${(() => {
-          const dr = loadQuizDrafts()[q.id];
-          const dc = dr && dr.quizResponses ? Object.keys(dr.quizResponses).length : 0;
-          if (dc > 0) return `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300">${isAr() ? 'محفوظ: ' + dc + '/' + q.questions.length : 'Saved: ' + dc + '/' + q.questions.length}</span>`;
-          return hist ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">${hist.pct}%</span>` : '';
-        })()}
+                ${hist ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">${hist.pct}%</span>` : ''}
               </div>
               <h4 class="font-extrabold text-sm lg:text-base">${isAr() ? q.titleAr : q.titleEn}</h4>
               <div class="flex items-center gap-3 text-xs text-slate-500 mt-2">
@@ -7999,49 +7836,11 @@
     // =========================================================================
     // QUIZ RUNNER (MCQ, True/False, Essay with Model Answer self-comparison)
     // =========================================================================
-
-    // === QUIZ IN-PROGRESS AUTO-SAVE DRAFTS ===
-    const QUIZ_DRAFTS_KEY = 'cys_kfs_quiz_drafts_v1';
-
-    function loadQuizDrafts() {
-      try { return JSON.parse(localStorage.getItem(QUIZ_DRAFTS_KEY) || '{}') || {}; } catch (e) { return {}; }
-    }
-
-    function saveCurrentQuizDraft() {
-      if (!currentQuiz || currentQuiz.isCustomSession) return;
-      try {
-        const drafts = loadQuizDrafts();
-        drafts[currentQuiz.id] = {
-          quizIndex,
-          quizResponses,
-          updatedAt: Date.now(),
-        };
-        localStorage.setItem(QUIZ_DRAFTS_KEY, JSON.stringify(drafts));
-      } catch (e) {}
-    }
-
-    function clearQuizDraft(quizId) {
-      if (!quizId) return;
-      try {
-        const drafts = loadQuizDrafts();
-        delete drafts[quizId];
-        localStorage.setItem(QUIZ_DRAFTS_KEY, JSON.stringify(drafts));
-      } catch (e) {}
-    }
-
     function startQuiz(quizId) {
       currentQuiz = state.data.quizzes.find((q) => q.id === quizId);
       if (!currentQuiz) return;
-      const _drafts = loadQuizDrafts();
-      const _saved = _drafts[quizId];
-      if (_saved && _saved.quizResponses && Object.keys(_saved.quizResponses).length > 0) {
-        quizIndex = Math.min(_saved.quizIndex || 0, Math.max(0, currentQuiz.questions.length - 1));
-        quizResponses = _saved.quizResponses;
-        showToast(isAr() ? `تم استرجاع تقدمك السابق (${Object.keys(quizResponses).length} سؤال)` : `Restored saved progress (${Object.keys(quizResponses).length} answered)`, 'info');
-      } else {
-        quizIndex = 0;
-        quizResponses = {};
-      }
+      quizIndex = 0;
+      quizResponses = {};
       quizSecondsLeft = currentQuiz.durationMin * 60;
 
       $('quiz-list-wrapper').classList.add('hidden');
@@ -8189,34 +7988,33 @@
       document.querySelectorAll('[data-mcq]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.getAttribute('data-mcq'));
-          quizResponses[q.id] = { answered: true, selected: idx, isCorrect: idx === q.answerIndex, score: idx === q.answerIndex ? 1 : 0 }; saveCurrentQuizDraft();
+          quizResponses[q.id] = { answered: true, selected: idx, isCorrect: idx === q.answerIndex, score: idx === q.answerIndex ? 1 : 0 };
           renderQuizQuestion();
         });
       });
       document.querySelectorAll('[data-tf]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const val = btn.getAttribute('data-tf') === 'true';
-          quizResponses[q.id] = { answered: true, selected: val, isCorrect: val === q.answerBool, score: val === q.answerBool ? 1 : 0 }; saveCurrentQuizDraft();
+          quizResponses[q.id] = { answered: true, selected: val, isCorrect: val === q.answerBool, score: val === q.answerBool ? 1 : 0 };
           renderQuizQuestion();
         });
       });
       const revealBtn = $('reveal-essay-btn');
       if (revealBtn) {
         revealBtn.addEventListener('click', () => {
-          quizResponses[q.id] = { ...resp, text: $('essay-input').value, revealed: true }; saveCurrentQuizDraft();
+          quizResponses[q.id] = { ...resp, text: $('essay-input').value, revealed: true };
           renderQuizQuestion();
         });
       }
       document.querySelectorAll('[data-essay-grade]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const sc = Number(btn.getAttribute('data-essay-grade'));
-          quizResponses[q.id] = { ...resp, answered: true, score: sc, isCorrect: sc === 1 }; saveCurrentQuizDraft();
+          quizResponses[q.id] = { ...resp, answered: true, score: sc, isCorrect: sc === 1 };
           renderQuizQuestion();
         });
       });
       document.querySelectorAll('[data-open-source-pdf]').forEach((b) => b.addEventListener('click', () => openPreviewModal(b.getAttribute('data-open-source-pdf'))));
-      document.querySelectorAll('[data-jump-q]').forEach((b) => b.addEventListener('click', () => { quizIndex = Number(b.getAttribute('data-jump-q')); saveCurrentQuizDraft(); renderQuizQuestion(); }));
-      const essayInp = $('essay-input'); if (essayInp) essayInp.addEventListener('input', () => { quizResponses[q.id] = { ...(quizResponses[q.id] || {}), text: essayInp.value }; saveCurrentQuizDraft(); });
+      document.querySelectorAll('[data-jump-q]').forEach((b) => b.addEventListener('click', () => { quizIndex = Number(b.getAttribute('data-jump-q')); renderQuizQuestion(); }));
       $('quiz-prev-btn').addEventListener('click', () => { if (quizIndex > 0) { quizIndex--; renderQuizQuestion(); } });
       $('quiz-next-btn').addEventListener('click', () => {
         if (isLast) finishQuiz();
@@ -8232,7 +8030,6 @@
       const wrongIds = currentQuiz.questions.filter((q) => ((quizResponses[q.id] && quizResponses[q.id].score) || 0) < 1).map((q) => q.id);
       if (!currentQuiz.isCustomSession) {
         state.quizHistory[currentQuiz.id] = { pct, correct: Math.round(scoreSum), total, wrongIds, ts: Date.now() };
-        clearQuizDraft(currentQuiz.id);
       }
       saveState();
       syncUserToFirestore();
@@ -8289,7 +8086,8 @@
       };
       $('page-title').textContent = titles[tab] || t('appName');
       // Close mobile sidebar
-      closeMobileSidebar();
+      $('sidebar').classList.add('translate-x-full');
+      $('sidebar-overlay').classList.add('hidden');
       if (tab === 'dashboard') renderDashboard();
       if (tab === 'leaderboard') renderLeaderboard();
       if (window.lucide) lucide.createIcons();
@@ -8340,7 +8138,7 @@
       if (!state.user) return;
       $('login-screen').classList.add('hidden');
       $('app-shell').classList.remove('hidden');
-      const aiW = $('ai-helper-wrapper'); if (aiW) { aiW.classList.remove('hidden'); if (window.lucide) lucide.createIcons(); }
+      const aiW = $('ai-helper-wrapper'); if (aiW) aiW.classList.remove('hidden');
       $('user-name-display').textContent = state.user.name;
       $('user-email-display').textContent = state.user.email;
       $('user-avatar').textContent = state.user.name.trim().charAt(0).toUpperCase() || 'S';
@@ -8484,19 +8282,18 @@
       applyThemeAndLang();
     });
 
-    function closeMobileSidebar() {
-      const sb = $('sidebar');
-      if (!sb) return;
-      sb.classList.remove('translate-x-full', '-translate-x-full');
-      sb.classList.add(isAr() ? 'translate-x-full' : '-translate-x-full');
-      $('sidebar-overlay').classList.add('hidden');
-    }
     $('open-sidebar-btn').addEventListener('click', () => {
       $('sidebar').classList.remove('translate-x-full', '-translate-x-full');
       $('sidebar-overlay').classList.remove('hidden');
     });
-    $('close-sidebar-btn').addEventListener('click', closeMobileSidebar);
-    $('sidebar-overlay').addEventListener('click', closeMobileSidebar);
+    $('close-sidebar-btn').addEventListener('click', () => {
+      $('sidebar').classList.add('translate-x-full');
+      $('sidebar-overlay').classList.add('hidden');
+    });
+    $('sidebar-overlay').addEventListener('click', () => {
+      $('sidebar').classList.add('translate-x-full');
+      $('sidebar-overlay').classList.add('hidden');
+    });
 
     document.querySelectorAll('.nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
@@ -8888,7 +8685,7 @@
       }
     });
 
-    // === AI STUDY ASSISTANT (Fixed no-reload + Smart Arabic Normalization + 16 Concepts + Top 3 Q&A) ===
+    // === AI STUDY ASSISTANT ===
     const AI_CONCEPTS = [
   {
     "keys": [
@@ -8902,130 +8699,35 @@
       "التوافر",
       "مثلث"
     ],
-    "ar": "**مثلث CIA Triad** هو حجر الأساس في الأمن السيبراني:\n• **السرية (Confidentiality):** منع غير المصرح لهم من قراءة البيانات (التشفير، الصلاحيات).\n• **السلامة (Integrity):** التأكد إن البيانات لم تُعدَّل أو تُتلف بدون إذن (Hashing، التوقيع الرقمي).\n• **التوافر (Availability):** بقاء الخدمة والبيانات متاحة وقت الحاجة (النسخ الاحتياطي، الحماية من DDoS).",
-    "en": "**CIA Triad**:\n• **Confidentiality:** Keep data secret from unauthorized users (encryption).\n• **Integrity:** Prevent unauthorized modification (hashing, signatures).\n• **Availability:** Keep systems reachable (backups, DDoS defense)."
-  },
-  {
-    "keys": [
-      "threat",
-      "risk",
-      "vulnerability",
-      "تهديد",
-      "خطر",
-      "مخاطر",
-      "ثغرة"
-    ],
-    "ar": "الفرق بين **Threat** و **Vulnerability** و **Risk**:\n• **الثغرة (Vulnerability):** نقطة ضعف داخل النظام (مثل باسورد ضعيف أو نظام غير محدّث).\n• **التهديد (Threat):** أي خطر محتمل يستغل الثغرة (مثل مخترق أو برنامج فدية).\n• **الخطر (Risk):** احتمالية استغلال التهديد للثغرة × حجم الضرر المتوقع.",
-    "en": "**Vulnerability** = weakness; **Threat** = potential attacker/event exploiting it; **Risk** = likelihood × impact."
-  },
-  {
-    "keys": [
-      "malware",
-      "ransomware",
-      "trojan",
-      "worm",
-      "phishing",
-      "فدية",
-      "تصيد",
-      "برمجيات خبيثة",
-      "فيروس",
-      "ddos"
-    ],
-    "ar": "أشهر الهجمات والبرمجيات الخبيثة:\n• **Phishing (التصيد):** رسائل مزيفة لخداع المستخدم وسرقة بياناته.\n• **Ransomware (الفدية):** تشفير ملفات الضحية وطلب فدية.\n• **Trojan (حصان طروادة):** برنامج يبدو مفيداً لكنه يخفي كوداً خبيثاً.\n• **Worm (الدودة):** تنتشر عبر الشبكة تلقائياً دون تدخل المستخدم.\n• **DDoS:** إغراق السيرفر بطلبات وهمية لتعطيل التوافر.",
-    "en": "**Phishing** tricks users; **Ransomware** encrypts files; **Trojan** disguises malware; **Worm** self-propagates; **DDoS** floods servers."
-  },
-  {
-    "keys": [
-      "encryption",
-      "hashing",
-      "symmetric",
-      "asymmetric",
-      "تشفير",
-      "تجزئة",
-      "rsa",
-      "aes",
-      "firewall",
-      "vpn"
-    ],
-    "ar": "أساسيات التشفير وحماية الشبكات:\n• **Symmetric (متماثل):** مفتاح واحد للتشفير وفكه (أسرع، مثل AES).\n• **Asymmetric (غير متماثل):** مفتاحان (عام للتشفير + خاص للفك، مثل RSA).\n• **Hashing:** تحويل البيانات لبصمة ثابتة **لا يمكن عكسها** (مثل SHA-256 للتحقق من السلامة).\n• **Firewall:** يفحص ويصفي الترافيك. **VPN:** ينشئ نفقاً مشفراً لحماية الاتصال.",
-    "en": "**Symmetric (AES):** 1 key. **Asymmetric (RSA):** public + private keys. **Hashing (SHA-256):** one-way fingerprint. **Firewall/VPN:** traffic filtering & encrypted tunneling."
+    "ar": "مثلث **CIA Triad** هو أساس الأمن السيبراني:\n• **السرية (Confidentiality):** منع غير المصرح لهم من قراءة البيانات (مثل التشفير).\n• **السلامة (Integrity):** التأكد إن البيانات لم تتغير أو تُتلف بدون إذن (مثل Hashing).\n• **التوافر (Availability):** بقاء النظام والبيانات متاحين للمستخدمين وقت الحاجة (مثل الحماية من هجمات DDoS).",
+    "en": "**CIA Triad** is the core of Cybersecurity:\n• **Confidentiality:** Preventing unauthorized access (e.g., encryption).\n• **Integrity:** Ensuring data is not altered improperly (e.g., hashing).\n• **Availability:** Keeping systems accessible when needed (e.g., DDoS protection)."
   },
   {
     "keys": [
       "175",
-      "151",
-      "جريمة",
+      "الجريمة",
       "قانون",
-      "مادة",
+      "151",
       "سيبرانية",
       "عقوبة",
-      "دستور"
+      "المادة"
     ],
-    "ar": "أهم مواد مقرر **الجريمة السيبرانية**:\n• **قانون 175 لسنة 2018:** مكافحة جرائم تقنية المعلومات.\n  - **مادة 14:** الدخول غير المشروع.\n  - **مادة 15:** تجاوز حدود حق الدخول.\n  - **مادة 16:** اعتراض البيانات.\n  - **مادة 17:** إتلاف البرامج والبيانات.\n  - **مادة 19:** إتلاف المواقع الخاصة.\n  - **مادة 20:** المواقع الحكومية.\n  - **مادة 23:** بيانات بطاقات الدفع.\n  - **مادة 24:** انتحال الهوية الرقمية.\n• **قانون 151 لسنة 2020:** حماية البيانات الشخصية.\n• **مادة 95 دستور 2014:** مبدأ «لا جريمة ولا عقوبة إلا بنص».",
-    "en": "**Law 175/2018**: Art 14 illegal access, 15 exceeding auth, 16 interception, 17 data damage, 19 private sites, 20 state systems, 23 payment cards, 24 digital identity. **Law 151/2020**: Personal Data Protection."
-  },
-  {
-    "keys": [
-      "مدنية",
-      "تقصيرية",
-      "تعويض",
-      "عيني",
-      "خطأ",
-      "ضرر",
-      "سببية",
-      "163",
-      "1240",
-      "222",
-      "مسؤولية"
-    ],
-    "ar": "**المسؤولية المدنية عن الجرائم السيبرانية:**\n• تقوم على **3 أركان:** الخطأ + الضرر + علاقة السببية.\n• **مصر:** المادة `163` مدني. **فرنسا:** المادة `1240`. **الكويت:** المواد `227+`.\n• **الضرر الأدبي:** قابل للتعويض بموجب المادة `222` مدني مصري.\n• **التعويض العيني:** إعادة الحالة لما كانت عليه (إرجاع بيانات أو إصلاح أنظمة).",
-    "en": "**Civil Liability**: Fault + Damage + Causation (Egypt Art 163, France Art 1240, Kuwait Art 227+). Moral damage compensable (Art 222)."
+    "ar": "أهم القوانين في مقرر **الجريمة السيبرانية**:\n• **القانون 175 لسنة 2018:** مكافحة جرائم تقنية المعلومات (مادة 14 الدخول غير المشروع، 15 تجاوز الصلاحيات، 16 الاعتراض، 17 إتلاف البيانات، 23 بطاقات الدفع، 24 انتحال الهوية الرقمية).\n• **القانون 151 لسنة 2020:** حماية البيانات الشخصية.\n• **المسؤولية المدنية:** تقوم على الخطأ والضرر وعلاقة السببية (المادة 163 مدني مصري).",
+    "en": "Key laws in **Cybercrime**:\n• **Law 175 of 2018:** Combating IT crimes (Art. 14 illegal access, 15 exceeding auth, 16 interception, 17 data damage, 23 payment cards, 24 digital identity forgery).\n• **Law 151 of 2020:** Personal Data Protection.\n• **Civil liability:** Fault, damage, and causation (Egyptian Civil Code Art. 163)."
   },
   {
     "keys": [
       "proposition",
       "truth",
       "تقرير",
+      "منطق",
       "قضية",
       "tautology",
-      "contradiction",
-      "contingency",
       "implication",
-      "biconditional",
       "equivalence"
     ],
-    "ar": "**Propositional Logic (Discrete Math):**\n• **Proposition:** جملة خبرية لها قيمة واحدة فقط `T` أو `F` (السؤال والأمر والمتغير غير المحدد `x+1=2` ليست قضايا).\n• **Implication (`p → q`):** خطأ **فقط** لو `p = T` و `q = F`.\n• **Tautology:** دائماً `T` | **Contradiction:** دائماً `F`.\n• **تكافؤات مهمة:** `p → q ≡ ¬p ∨ q` و `¬(p ∧ q) ≡ ¬p ∨ ¬q`.",
-    "en": "**Proposition**: Declarative statement (T or F only). **p→q** is F only when p=T, q=F. **Tautology**: always T; **Contradiction**: always F."
-  },
-  {
-    "keys": [
-      "quantifier",
-      "forall",
-      "exists",
-      "predicate",
-      "مكمم",
-      "برهان",
-      "proof",
-      "induction",
-      "استقراء"
-    ],
-    "ar": "**Quantifiers & Proofs (Discrete Math):**\n• `∀x P(x)` (لكل x): خطأ بمجرد وجود مثال مضاد واحد.\n• `∃x P(x)` (يوجد x): صح بمجرد وجود مثال واحد.\n• **نفي المكممات:** `¬∀x P(x) ≡ ∃x ¬P(x)` و `¬∃x P(x) ≡ ∀x ¬P(x)`.\n• **الاستقراء الرياضي (Induction):** (1) Basis step `n=1` → (2) نفترض صحة `n=k` → (3) نثبت صحة `n=k+1`.",
-    "en": "**Negation**: ¬∀x P(x) ≡ ∃x ¬P(x). **Induction**: Base case, inductive hypothesis (k), inductive step (k+1)."
-  },
-  {
-    "keys": [
-      "set",
-      "function",
-      "injective",
-      "surjective",
-      "bijective",
-      "مجموعات",
-      "دالة",
-      "relation",
-      "big-o"
-    ],
-    "ar": "**Sets, Functions & Relations:**\n• **Injective (One-to-one):** عناصر مختلفة تعطي صوراً مختلفة.\n• **Surjective (Onto):** كل عنصر في المجال المقابل له أصل.\n• **Bijective:** Injective + Surjective (لها دالة عكسية).\n• **Equivalence Relation:** Reflexive + Symmetric + Transitive.",
-    "en": "**Injective** = one-to-one; **Surjective** = onto; **Bijective** = both (invertible). **Equivalence** = reflexive + symmetric + transitive."
+    "ar": "**Proposition (القضية المنطقية)** في Discrete Math:\n• هي جملة خبرية إما **True** أو **False** فقط (الأسئلة والأوامر والمتغيرات الحرة مثل `x+1=2` ليست قضايا).\n• **Implication (`p → q`):** تكون **False** في حالة واحدة فقط عندما `p = T` و `q = F`.\n• **التكافؤ المهم:** `p → q ≡ ¬p ∨ q` وقاعدة دي مورجان: `¬(p ∧ q) ≡ ¬p ∨ ¬q`.",
+    "en": "**Proposition** in Discrete Math:\n• A declarative sentence that is either **True** or **False**, never both (questions, commands, and open equations like `x+1=2` are not propositions).\n• **Implication (`p → q`):** False ONLY when `p = T` and `q = F`.\n• **Key Equivalence:** `p → q ≡ ¬p ∨ q`, De Morgan: `¬(p ∧ q) ≡ ¬p ∨ ¬q`."
   },
   {
     "keys": [
@@ -9039,30 +8741,12 @@
       "بوابة",
       "بوابات",
       "minterm",
-      "maxterm",
       "k-map",
       "karnaugh",
-      "boolean",
-      "دي مورجان",
-      "morgan"
+      "boolean"
     ],
-    "ar": "**Logic Design Essentials:**\n• **AND (`x·y`):** `1` لو كل المداخل `1` | **OR (`x+y`):** `1` لو واحد على الأقل `1`.\n• **XOR (`x⊕y`):** `1` لو المداخل مختلفة | **NAND / NOR:** بوابات شاملة (Universal).\n• **Sum of Minterms (`Σ`):** نجمع القيم اللي خرجها `1`.\n• **De Morgan:** `(AB)' = A' + B'` و `(A+B)' = A'B'`.",
-    "en": "**NAND/NOR** are universal gates. **De Morgan**: (AB)' = A'+B', (A+B)' = A'B'. **Σ Minterms** = rows where F=1."
-  },
-  {
-    "keys": [
-      "binary",
-      "octal",
-      "hex",
-      "complement",
-      "ثنائي",
-      "ثماني",
-      "سداسي",
-      "تحويل أنظمة",
-      "adder"
-    ],
-    "ar": "**أنظمة العد (Logic Design):**\n• **Binary → Decimal:** اضرب كل خانة في `2ⁿ` واجمع.\n• **Binary ↔ Octal:** كل **3 خانات** ثنائية = رقم ثماني.\n• **Binary ↔ Hex:** كل **4 خانات** ثنائية = رقم سداسي عشري (`A=10..F=15`).\n• **2's Complement:** اعكس كل بت (`0↔1`) ثم اجمع `1`.",
-    "en": "Group **3 bits** for Octal, **4 bits** for Hex. **2's complement** = invert bits + 1."
+    "ar": "**Logic Gates (البوابات المنطقية)** في Logic Design:\n• **AND (`x·y`):** تخرج 1 فقط لو كل المداخل 1.\n• **OR (`x+y`):** تخرج 1 لو مدخل واحد على الأقل 1.\n• **NOT (`x'`):** تعكس القيمة.\n• **XOR (`x⊕y`):** تخرج 1 لو المداخل مختلفة.\n• **Minterm:** حاصل ضرب كل المتغيرات (في صورة Sum of Minterms `Σ`).",
+    "en": "**Logic Gates** in Logic Design:\n• **AND (`x·y`):** Outputs 1 only if all inputs are 1.\n• **OR (`x+y`):** Outputs 1 if at least one input is 1.\n• **NOT (`x'`):** Inverts input.\n• **XOR (`x⊕y`):** Outputs 1 when inputs differ.\n• **Minterm:** Product term of all variables used in Sum-of-Minterms (`Σ`)."
   },
   {
     "keys": [
@@ -9070,93 +8754,34 @@
       "نيوتن",
       "force",
       "قوة",
-      "friction",
-      "احتكاك",
-      "weight",
-      "وزن",
-      "mass",
-      "كتلة"
-    ],
-    "ar": "**قوانين نيوتن (Physics 1):**\n• **الأول (القصور الذاتي):** `ΣF = 0` ← الجسم يظل ساكناً أو بسرعة ثابتة.\n• **الثاني:** `ΣF = m·a`.\n• **الثالث:** لكل فعل رد فعل مساوٍ في المقدار ومضاد في الاتجاه.\n• **الاحتكاك:** السكوني `fₛ ≤ μₛN`، الحركي `fₖ = μₖN`.",
-    "en": "**Newton**: (1) ΣF=0, (2) F=ma, (3) action-reaction. **Friction**: f_k = μ_k N."
-  },
-  {
-    "keys": [
-      "vector",
-      "dot",
-      "cross",
-      "متجه",
-      "ضرب قياسي",
-      "ضرب اتجاهي",
-      "dimension",
-      "أبعاد",
-      "density",
-      "كثافة",
-      "significant"
-    ],
-    "ar": "**المتجهات والأبعاد (Physics 1):**\n• **المقدار:** `|A| = √(Ax² + Ay²)`، والزاوية `θ = tan⁻¹(Ay/Ax)`.\n• **الضرب القياسي:** `A·B = AB cosθ = AxBx + AyBy` (ينتج عدد).\n• **الضرب الاتجاهي:** `|A×B| = AB sinθ` (ينتج متجه).\n• **أبعاد الضغط:** `[P] = F/A = ML⁻¹T⁻²` | **تحويل الكثافة:** `1 g/cm³ = 1000 kg/m³`.",
-    "en": "|A|=√(Ax²+Ay²). **Dot**: A·B = AB cosθ. **Cross**: |A×B| = AB sinθ. [P] = ML⁻¹T⁻²."
-  },
-  {
-    "keys": [
-      "kinematics",
-      "projectile",
-      "مقذوف",
-      "سرعة",
-      "عجلة",
+      "velocity",
+      "acceleration",
+      "momentum",
       "energy",
-      "work",
-      "طاقة",
-      "شغل",
-      "momentum"
+      "فيزياء",
+      "vector"
     ],
-    "ar": "**الحركة والطاقة (Physics 1):**\n• **معادلات الحركة بعجلة ثابتة:** `v = v₀ + at` | `x = v₀t + ½at²` | `v² = v₀² + 2ax`.\n• **قمة المقذوف:** السرعة الرأسية `vᵧ = 0` والعجلة تظل `g` لأسفل.\n• **الطاقة:** `KE = ½mv²` | `PE = mgh` | **الشغل:** `W = F·d·cosθ`.",
-    "en": "v = v₀ + at; x = v₀t + ½at²; v² = v₀² + 2ax. At max height, v_y = 0 and a = g downward."
+    "ar": "أساسيات **Physics 1**:\n• **قانون نيوتن الأول:** الجسم يبقى على حالته ما لم تؤثر عليه قوة محصلة.\n• **قانون نيوتن الثاني:** `F = m·a` (القوة = الكتلة × العجلة).\n• **قانون نيوتن الثالث:** لكل فعل رد فعل مساوٍ في المقدار ومضاد في الاتجاه.\n• **طاقة الحركة:** `KE = ½mv²` وطاقة الوضع `PE = mgh`.",
+    "en": "**Physics 1** Essentials:\n• **Newton 1st Law:** Law of inertia (`ΣF = 0`).\n• **Newton 2nd Law:** `F = m·a`.\n• **Newton 3rd Law:** Equal and opposite action-reaction.\n• **Energy:** Kinetic `KE = ½mv²`, Potential `PE = mgh`."
   },
   {
     "keys": [
       "domain",
       "range",
-      "مجال",
-      "مدى",
-      "inequality",
-      "متباينة",
-      "composition",
-      "تركيب دوال",
       "limit",
-      "نهاية"
-    ],
-    "ar": "**المجال والنهايات (Math 1):**\n• **الجذر التربيعي:** ما تحته `≥ 0`.\n• **الكسر:** المقام `≠ 0`.\n• **جذران معاً:** هات مجال كل جذر ثم خُد **التقاطع** `D₁ ∩ D₂`.\n• **تركيب الدوال:** `(f∘g)(x) = f(g(x))` (عوّض بـ `g` مكان كل `x` في `f`).",
-    "en": "Even root ≥ 0; denominator ≠ 0; combined roots = intersection D₁ ∩ D₂. (f∘g)(x) = f(g(x))."
-  },
-  {
-    "keys": [
       "derivative",
       "integral",
+      "مجال",
       "تفاضل",
-      "مشتقة",
       "تكامل",
-      "chain rule",
-      "displacement",
-      "إزاحة"
+      "نهاية",
+      "math 1",
+      "رياضيات 1"
     ],
-    "ar": "**التفاضل والتكامل (Math 1):**\n• **مشتقة القوة:** `d/dx(xⁿ) = n·xⁿ⁻¹`.\n• **حاصل الضرب:** `(uv)' = u'v + uv'` | **القسمة:** `(u/v)' = (u'v - uv')/v²`.\n• **التكامل:** `∫ xⁿ dx = xⁿ⁺¹/(n+1) + C`.\n• **الإزاحة من السرعة:** `Δx = ∫[t₁→t₂] v(t) dt`.",
-    "en": "d/dx(xⁿ) = n xⁿ⁻¹; ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C; displacement = ∫ v(t) dt."
+    "ar": "أساسيات **Math 1**:\n• **إيجاد المجال (Domain):** ما تحت الجذر التربيعي `≥ 0`، والمقام `≠ 0`، ولو عندك جذرين خُد **التقاطع** `D1 ∩ D2`.\n• **المشتقة:** `d/dx(xⁿ) = n·xⁿ⁻¹` والمشتقة الثانية `f''(x)` هي تفاضل الأولى.\n• **التكامل:** `∫ xⁿ dx = xⁿ⁺¹/(n+1) + C` (بشرط `n ≠ -1`).",
+    "en": "**Math 1** Essentials:\n• **Domain:** Inside even roots `≥ 0`, denominators `≠ 0`; for combined roots take intersection `D1 ∩ D2`.\n• **Derivative:** `d/dx(xⁿ) = n·xⁿ⁻¹`; second derivative `f''(x)` differentiates `f'(x)`.\n• **Integral:** `∫ xⁿ dx = xⁿ⁺¹/(n+1) + C` (`n ≠ -1`)."
   }
 ];
-
-    function normAr(s) {
-      return String(s || '')
-        .toLowerCase()
-        .replace(/[\u064b-\u065f\u0670]/g, '')
-        .replace(/[أإآ]/g, 'ا')
-        .replace(/ة/g, 'ه')
-        .replace(/ى/g, 'ي')
-        .replace(/ؤ/g, 'و')
-        .replace(/ئ/g, 'ي')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
 
     function aiEscapeHtml(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -9175,7 +8800,7 @@
       const div = document.createElement('div');
       div.className = role === 'user'
         ? 'ml-6 bg-cyan-600 text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm'
-        : 'mr-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-sm space-y-2.5';
+        : 'mr-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-sm space-y-2';
       div.innerHTML = htmlBody;
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
@@ -9183,64 +8808,50 @@
 
     function buildAiReply(queryRaw) {
       const q = (queryRaw || '').trim();
-      const nq = normAr(q);
-      const stop = new Set(['ما', 'هو', 'هي', 'في', 'من', 'علي', 'على', 'الي', 'إلى', 'عن', 'او', 'أو', 'ايه', 'إيه', 'شرح', 'اشرح', 'اشرحلي', 'معني', 'معنى', 'كيف', 'ازاي', 'لماذا', 'ليه', 'the', 'is', 'are', 'of', 'in', 'to', 'what', 'how', 'why', 'explain', 'define']);
-      const tokens = nq.split(/[\s,،.?!:;()\[\]\/]+/).filter((w) => w.length >= 2 && !stop.has(w)).map((w) => w.startsWith('ال') && w.length > 4 ? w.slice(2) : w);
+      const low = q.toLowerCase();
+      const tokens = low.split(/[\s,،.?!:;()\[\]]+/).filter((w) => w.length >= 2);
       const parts = [];
 
-      // 1. Best matching concept explainers (up to 2)
-      const matchedConcepts = AI_CONCEPTS.map((c) => {
-        let sc = 0;
-        for (const k of c.keys) {
-          const nk = normAr(k);
-          if (nq.includes(nk)) sc += (nk.length >= 4 ? 3 : 2);
-          else if (tokens.some((t) => nk.includes(t) || t.includes(nk))) sc += 1;
-        }
-        return { sc, c };
-      }).filter((x) => x.sc >= 2).sort((a, b) => b.sc - a.sc).slice(0, 2);
+      const concept = AI_CONCEPTS.find((c) => c.keys.some((k) => low.includes(k.toLowerCase())));
+      if (concept) {
+        parts.push('<div>' + aiFormatText(isAr() ? concept.ar : concept.en) + '</div>');
+      }
 
-      matchedConcepts.forEach(({ c }) => {
-        parts.push('<div class="leading-relaxed">' + aiFormatText(isAr() ? c.ar : c.en) + '</div>');
-      });
-
-      // 2. Search across all 387 real questions & model answers (top 3!)
       const scored = [];
       for (const qz of state.data.quizzes) {
         for (const item of qz.questions) {
-          const hay = normAr(item.promptAr + ' ' + item.promptEn + ' ' + (item.explainAr || '') + ' ' + (item.modelAnswerAr || '') + ' ' + item.id);
+          const hay = (item.promptAr + ' ' + item.promptEn + ' ' + (item.explainAr || '') + ' ' + (item.modelAnswerAr || '') + ' ' + item.id).toLowerCase();
           let score = 0;
-          if (nq.length >= 4 && hay.includes(nq)) score += 10;
+          if (hay.includes(low) && low.length >= 3) score += 6;
           for (const tk of tokens) {
-            if (hay.includes(tk)) score += (tk.length >= 4 ? 3 : 1);
+            if (hay.includes(tk)) score += (tk.length >= 4 ? 2 : 1);
           }
-          if (score >= 3) scored.push({ score, qz, item });
+          if (score >= 2) scored.push({ score, qz, item });
         }
       }
       scored.sort((a, b) => b.score - a.score);
-      const topList = scored.slice(0, 2);
-      topList.forEach(({ qz, item }) => {
+      if (scored.length) {
+        const top = scored[0];
+        const it = top.item;
         let ansText = '';
-        if (item.type === 'mcq' && Array.isArray(item.optionsAr)) {
-          const ansOpt = (isAr() ? item.optionsAr : item.optionsEn)[item.answerIndex] || '';
-          const exp = isAr() ? (item.explainAr || '') : (item.explainEn || '');
-          ansText = '**الإجابة:** ' + ansOpt + (exp && exp !== ansOpt ? '\n' + exp : '');
-        } else if (item.type === 'tf') {
-          ansText = '**الإجابة:** ' + (item.answerBool ? (isAr() ? 'صح ✓' : 'True ✓') : (isAr() ? 'خطأ ✗' : 'False ✗')) + (item.explainAr ? '\n' + (isAr() ? item.explainAr : item.explainEn) : '');
+        if (it.type === 'mcq' && Array.isArray(it.optionsAr)) {
+          ansText = '**الإجابة الصحيحة:** ' + ((isAr() ? it.optionsAr : it.optionsEn)[it.answerIndex] || '') + (it.explainAr ? '\n' + (isAr() ? it.explainAr : it.explainEn) : '');
+        } else if (it.type === 'tf') {
+          ansText = '**الإجابة:** ' + (it.answerBool ? (isAr() ? 'صح ✓' : 'True ✓') : (isAr() ? 'خطأ ✗' : 'False ✗')) + (it.explainAr ? '\n' + (isAr() ? it.explainAr : it.explainEn) : '');
         } else {
-          ansText = '**الحل النموذجي:**\n' + (isAr() ? item.modelAnswerAr : (item.modelAnswerEn || '')).slice(0, 420);
+          ansText = '**الحل النموذجي:**\n' + (isAr() ? it.modelAnswerAr : (it.modelAnswerEn || '')).slice(0, 420);
         }
         parts.push(
           '<div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-1">' +
-            '<div class="text-[10px] font-bold text-slate-500">' + aiEscapeHtml(isAr() ? qz.titleAr : qz.titleEn) + '</div>' +
-            '<div class="font-bold">' + aiEscapeHtml((isAr() ? item.promptAr : item.promptEn).slice(0, 180)) + '</div>' +
+            '<div class="text-[10px] font-bold text-slate-500">' + aiEscapeHtml(isAr() ? top.qz.titleAr : top.qz.titleEn) + '</div>' +
+            '<div class="font-bold">' + aiEscapeHtml((isAr() ? it.promptAr : it.promptEn).slice(0, 180)) + '</div>' +
             '<div class="text-slate-700 dark:text-slate-200">' + aiFormatText(ansText) + '</div>' +
           '</div>'
         );
-      });
+      }
 
-      // 3. Matching PDF shortcut
       const pdfMatch = state.data.files.find((f) => {
-        const fh = normAr(f.titleAr + ' ' + f.titleEn + ' ' + f.descAr + ' ' + f.descEn);
+        const fh = (f.titleAr + ' ' + f.titleEn + ' ' + f.descAr + ' ' + f.descEn).toLowerCase();
         return tokens.some((tk) => tk.length >= 3 && fh.includes(tk));
       });
       if (pdfMatch) {
@@ -9249,8 +8860,8 @@
 
       if (!parts.length) {
         parts.push('<div>' + (isAr()
-          ? 'ملقتش إجابة مباشرة في ملخصات المنهج عن العبارة دي — اكتب اسم المصطلح (مثل `CIA` أو `القانون 175` أو `Logic Gates` أو `Domain`) أو رقم السؤال (`Q1.1` / `M1.2`)، أو افتح شرحاً أعمق من الرابط بالأسفل.'
-          : 'No exact match found. Try a topic keyword (e.g., `CIA`, `Logic Gates`, `Domain`) or question ID (`Q1.1`, `M1.2`), or open a deeper explanation below.') + '</div>');
+          ? 'ملقتش تطابق مباشر في ملخصات المنهج عن سؤالك، جرّب تكتب اسم المادة أو رقم السؤال (مثل Q1.1 أو M1.2)، أو افتح الشرح الأعمق من الرابط بالأسفل.'
+          : 'No exact match found in your course files. Try a course term or question ID (e.g., Q1.1 or M1.2), or open a deeper web explanation below.') + '</div>');
       }
 
       const gUrl = 'https://www.google.com/search?q=' + encodeURIComponent(q + ' شرح مبسط');
@@ -9258,216 +8869,35 @@
       return parts.join('');
     }
 
-    const DEFAULT_GEMINI_PROXY = 'https://cys-kfs-ai.khaledalaaramadan.workers.dev';
-    const GEMINI_KEY_STORAGE = 'cys_kfs_gemini_key_v1';
-    const GEMINI_PROXY_STORAGE = 'cys_kfs_gemini_proxy_v1';
-    let aiChatHistory = [];
-
-    function getGeminiConfig() {
-      return {
-        apiKey: (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim(),
-        proxyUrl: (localStorage.getItem(GEMINI_PROXY_STORAGE) || '').trim() || DEFAULT_GEMINI_PROXY,
-      };
-    }
-
-    function updateAiModeBadge() {
-      const badge = $('ai-mode-badge');
-      if (!badge) return;
-      const { apiKey, proxyUrl } = getGeminiConfig();
-      if (proxyUrl || apiKey) {
-        badge.textContent = 'Gemini Active';
-        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
-      } else {
-        badge.textContent = isAr() ? 'بنك الأسئلة المحلي' : 'Local Bank';
-        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300';
-      }
-    }
-
-    function buildCurriculumContext(queryRaw) {
-      const nq = normAr(queryRaw || '');
-      const stop = new Set(['ما', 'هو', 'هي', 'في', 'من', 'علي', 'على', 'الي', 'إلى', 'عن', 'او', 'أو', 'ايه', 'إيه', 'شرح', 'اشرح', 'اشرحلي', 'معني', 'معنى', 'كيف', 'ازاي', 'لماذا', 'ليه', 'the', 'is', 'are', 'of', 'in', 'to', 'what', 'how', 'why', 'explain', 'define']);
-      const tokens = nq.split(/[\s,،.?!:;()\[\]\/]+/).filter((w) => w.length >= 2 && !stop.has(w)).map((w) => w.startsWith('ال') && w.length > 4 ? w.slice(2) : w);
-      if (!tokens.length || !state.data || !Array.isArray(state.data.quizzes)) return '';
-      const scored = [];
-      for (const qz of state.data.quizzes) {
-        for (const q of (qz.questions || [])) {
-          const hay = normAr((q.promptAr || '') + ' ' + (q.promptEn || '') + ' ' + (q.explainAr || '') + ' ' + (q.explainEn || ''));
-          let sc = 0;
-          for (const t of tokens) { if (hay.includes(t)) sc += (t.length >= 4 ? 2 : 1); }
-          if (sc > 0) scored.push({ sc, course: qz.titleAr || qz.titleEn || '', q });
-        }
-      }
-      scored.sort((a, b) => b.sc - a.sc);
-      const top = scored.slice(0, 3);
-      if (!top.length) return '';
-      return top.map((it, idx) => {
-        const prompt = (it.q.promptAr || it.q.promptEn || '').slice(0, 260);
-        const exp = (it.q.explainAr || it.q.explainEn || it.q.modelAnswerAr || '').slice(0, 260);
-        return `${idx + 1}. [${it.course}] Q: ${prompt}\nModel Answer: ${exp}`;
-      }).join('\n\n');
-    }
-
-    async function callGeminiForCysKfs(question) {
-      const { apiKey, proxyUrl } = getGeminiConfig();
-      const ctx = buildCurriculumContext(question);
-      const langInstruction = isAr()
-        ? 'أجب بالعربية الواضحة البسيطة (أسلوب مصري جامعي مفهوم) مع إبقاء المصطلحات التقنية الإنجليزية كما هي.'
-        : 'Answer in clear, concise academic English.';
-      const systemText = [
-        'You are "مساعد المذاكرة" (Study Assistant), a custom AI tutor built strictly for CYS-KFS: Year 1 Semester 1 Cybersecurity Department, Kafr El-Sheikh University (Egypt).',
-        'Courses: Intro to Cybersecurity, Cybercrime & Egyptian Law 175/2018, Discrete Mathematics, Logic Design, Physics 1, Math 1.',
-        langInstruction,
-        'Be exam-focused, structured with short bullets when helpful, step-by-step for math/physics/logic problems, and never invent fake citations or laws.',
-        ctx ? ('Relevant excerpts from the CYS-KFS question bank:\n' + ctx) : ''
-      ].filter(Boolean).join('\n');
-
-      const contents = [
-        ...aiChatHistory.slice(-6),
-        { role: 'user', parts: [{ text: question }] }
-      ];
-
-      const body = {
-        systemInstruction: { parts: [{ text: systemText }] },
-        contents,
-        generationConfig: { temperature: 0.4, maxOutputTokens: 900 }
-      };
-
-      const url = proxyUrl
-        ? proxyUrl
-        : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 18000);
-      let res;
-      try {
-        res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body),
-          signal: controller.signal,
-        });
-      } finally {
-        clearTimeout(timeoutId);
-      }
-      if (!res.ok) {
-        let detail = '';
-        try { const eData = await res.json(); detail = eData?.error?.message || JSON.stringify(eData); } catch (_) { try { detail = await res.text(); } catch (__) {} }
-        throw new Error('HTTP ' + res.status + (detail ? ': ' + detail.slice(0, 120) : ''));
-      }
-      const data = await res.json();
-      const text = (data?.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
-      if (!text) throw new Error('Empty response');
-      aiChatHistory.push({ role: 'user', parts: [{ text: question }] });
-      aiChatHistory.push({ role: 'model', parts: [{ text }] });
-      return text;
-    }
-
     function openAiPanel() {
       const panel = $('ai-helper-panel');
       if (!panel) return;
       panel.classList.remove('hidden');
-      updateAiModeBadge();
       const box = $('ai-chat-messages');
       if (box && !box.children.length) {
-        const { apiKey, proxyUrl } = getGeminiConfig();
-        const geminiOn = !!(apiKey || proxyUrl);
         appendAiMsg('bot', aiFormatText(isAr()
-          ? 'أهلاً بيك في **مساعد المذاكرة الذكي** 👋\nاسألني في أي مادة من الـ 6 مواد أو اطلب شرح سؤال أو مثال أو حل خطوة بخطوة، وهنتكلم معاك عادي وأشرحلك ببساطة.'
-          : 'Welcome to **Study Assistant** 👋\nAsk me about any of your 6 courses, request examples, or walk through problems step by step.'));
+          ? 'أهلاً بيك في **مساعد المذاكرة** 👋\nاكتب أي سؤال أو مصطلح مش فاهمه من الـ 6 مواد (أو اضغط زرار **«اشرحلي»** جوه أي اختبار) وهشرحهولك فوراً.'
+          : 'Welcome to **Study Assistant** 👋\nAsk about any concept or question from your 6 courses (or tap **Explain** inside any quiz) for an instant breakdown.'));
       }
       if (window.lucide) lucide.createIcons();
     }
 
-    async function askAiAssistant(text) {
+    function askAiAssistant(text) {
       const q = (text || '').trim();
       if (!q) return;
       openAiPanel();
       appendAiMsg('user', aiEscapeHtml(q));
-      const { apiKey, proxyUrl } = getGeminiConfig();
-      if (apiKey || proxyUrl) {
-        const box = $('ai-chat-messages');
-        const typing = document.createElement('div');
-        typing.className = 'flex justify-start';
-        typing.innerHTML = '<div class="max-w-[85%] px-3 py-2 rounded-2xl rounded-tl-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 text-[11px] animate-pulse">' + (isAr() ? 'جاري التفكير عبر Gemini...' : 'Thinking with Gemini...') + '</div>';
-        if (box) { box.appendChild(typing); box.scrollTop = box.scrollHeight; }
-        try {
-          const reply = await callGeminiForCysKfs(q);
-          typing.remove();
-          appendAiMsg('bot', aiFormatText(reply));
-        } catch (err) {
-          typing.remove();
-          const errHint = aiEscapeHtml((err && err.message) ? String(err.message).slice(0, 160) : 'unknown');
-          const warn = isAr()
-            ? `<div class="text-[10px] text-amber-600 dark:text-amber-400 mb-1.5 font-semibold">⚠️ تعذّر الاتصال بـ Gemini (${errHint}) — تم استخدام بنك الأسئلة المحلي مؤقتاً:</div>`
-            : `<div class="text-[10px] text-amber-600 dark:text-amber-400 mb-1.5 font-semibold">⚠️ Gemini unavailable (${errHint}), falling back to local Q&A bank:</div>`;
-          appendAiMsg('bot', warn + buildAiReply(q));
-        }
-        if (window.lucide) lucide.createIcons();
-        return;
-      }
       setTimeout(() => {
         appendAiMsg('bot', buildAiReply(q));
         if (window.lucide) lucide.createIcons();
-      }, 120);
-    }
-
-    function submitAiInput() {
-      const inp = $('ai-chat-input');
-      if (!inp) return;
-      const val = inp.value.trim();
-      if (!val) return;
-      inp.value = '';
-      askAiAssistant(val);
+      }, 180);
     }
 
     document.addEventListener('click', (e) => {
-      if (e.target.closest('#ai-chat-send-btn')) {
-        e.preventDefault();
-        submitAiInput();
-        return;
-      }
       if (e.target.closest('#ai-helper-fab')) {
         const panel = $('ai-helper-panel');
         if (panel && !panel.classList.contains('hidden')) panel.classList.add('hidden');
         else openAiPanel();
-        return;
-      }
-      if (e.target.closest('#ai-settings-btn')) {
-        const sp = $('ai-settings-panel');
-        if (sp) {
-          sp.classList.toggle('hidden');
-          const { apiKey, proxyUrl } = getGeminiConfig();
-          if ($('ai-gemini-key-input')) $('ai-gemini-key-input').value = apiKey;
-          if ($('ai-gemini-proxy-input')) $('ai-gemini-proxy-input').value = proxyUrl;
-          updateAiModeBadge();
-        }
-        return;
-      }
-      if (e.target.closest('#ai-gemini-save-btn')) {
-        const k = ($('ai-gemini-key-input')?.value || '').trim();
-        const p = ($('ai-gemini-proxy-input')?.value || '').trim();
-        if (k) localStorage.setItem(GEMINI_KEY_STORAGE, k); else localStorage.removeItem(GEMINI_KEY_STORAGE);
-        if (p) localStorage.setItem(GEMINI_PROXY_STORAGE, p); else localStorage.removeItem(GEMINI_PROXY_STORAGE);
-        updateAiModeBadge();
-        const sp = $('ai-settings-panel');
-        if (sp) sp.classList.add('hidden');
-        showToast(isAr() ? ((k || p) ? 'تم تفعيل Gemini داخل مساعد المذاكرة ✅' : 'تم التحويل لبنك الأسئلة المحلي') : ((k || p) ? 'Gemini enabled in Study Assistant' : 'Switched to local Q&A bank'), 'success');
-        return;
-      }
-      if (e.target.closest('#ai-gemini-clear-btn')) {
-        localStorage.removeItem(GEMINI_KEY_STORAGE);
-        localStorage.removeItem(GEMINI_PROXY_STORAGE);
-        if ($('ai-gemini-key-input')) $('ai-gemini-key-input').value = '';
-        if ($('ai-gemini-proxy-input')) $('ai-gemini-proxy-input').value = '';
-        updateAiModeBadge();
-        showToast(isAr() ? 'تم مسح إعدادات Gemini' : 'Gemini settings cleared', 'info');
-        return;
-      }
-      if (e.target.closest('#ai-clear-chat-btn')) {
-        aiChatHistory = [];
-        const box = $('ai-chat-messages');
-        if (box) box.innerHTML = '';
-        openAiPanel();
         return;
       }
       if (e.target.closest('#ai-helper-close')) {
@@ -9490,10 +8920,229 @@
       }
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && e.target && e.target.id === 'ai-chat-input') {
+    const aiForm = $('ai-chat-form');
+    if (aiForm) {
+      aiForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        submitAiInput();
+        const inp = $('ai-chat-input');
+        const val = inp.value.trim();
+        if (!val) return;
+        inp.value = '';
+        askAiAssistant(val);
+      });
+    }
+
+    // === SECURITY UPGRADES: SHA-256 ADMIN CODE, SINGLE-DEVICE LOCK, EMAIL/PASSWORD ===
+    const DEFAULT_ADMIN_HASH = '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
+    const DEVICE_KEY = 'cys_kfs_device_id';
+    const ADMIN_HASH_KEY = 'cys_kfs_admin_hash';
+
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(String(text || ''));
+      const buf = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function getActiveAdminHash() {
+      if (isFirebaseReady && fbDb) {
+        try {
+          const doc = await fbDb.collection('content').doc('security').get();
+          if (doc.exists && doc.data().adminHash) {
+            localStorage.setItem(ADMIN_HASH_KEY, doc.data().adminHash);
+            return doc.data().adminHash;
+          }
+        } catch (e) {}
+      }
+      return localStorage.getItem(ADMIN_HASH_KEY) || DEFAULT_ADMIN_HASH;
+    }
+
+    function getDeviceId() {
+      let id = localStorage.getItem(DEVICE_KEY);
+      if (!id) {
+        id = 'dev-' + Math.random().toString(36).slice(2) + '-' + Date.now().toString(36);
+        localStorage.setItem(DEVICE_KEY, id);
+      }
+      return id;
+    }
+
+    function getDeviceLabel() {
+      const ua = navigator.userAgent || '';
+      if (/iPhone/i.test(ua)) return 'iPhone';
+      if (/iPad/i.test(ua)) return 'iPad';
+      if (/Android/i.test(ua)) return 'Android';
+      if (/Windows/i.test(ua)) return 'Windows PC';
+      if (/Mac OS X|Macintosh/i.test(ua)) return 'Mac';
+      if (/Linux/i.test(ua)) return 'Linux';
+      return 'Browser';
+    }
+
+    async function enforceSingleDevice(fbUser) {
+      if (!fbUser || !isFirebaseReady || !fbDb) return true;
+      if (fbUser.email === OWNER_EMAIL) return true; // Owner exempt
+      const myDeviceId = getDeviceId();
+      try {
+        const ref = fbDb.collection('users').doc(fbUser.uid);
+        const snap = await ref.get();
+        if (snap.exists) {
+          const d = snap.data() || {};
+          if (d.activeDeviceId && d.activeDeviceId !== myDeviceId) {
+            try { await fbAuth.signOut(); } catch (e) {}
+            state.user = null;
+            state.adminUnlocked = false;
+            saveState();
+            $('app-shell').classList.add('hidden');
+            const aiW = $('ai-helper-wrapper'); if (aiW) aiW.classList.add('hidden');
+            $('login-screen').classList.remove('hidden');
+            showToast(
+              isAr()
+                ? 'هذا الحساب مرتبط بجهاز آخر بالفعل. كل حساب يعمل من جهاز واحد فقط — تواصل مع المشرف عبر واتساب (01055205659) لفك الارتباط.'
+                : 'This account is already bound to another device. Contact admin on WhatsApp (01055205659) to reset.',
+              'warn'
+            );
+            return false;
+          }
+        }
+        await ref.set({
+          activeDeviceId: myDeviceId,
+          activeDeviceLabel: getDeviceLabel(),
+          lastLoginAt: firebase.firestore.FieldValue.serverTimestamp(),
+        }, { merge: true });
+        return true;
+      } catch (e) {
+        return true;
+      }
+    }
+
+    async function renderAdminDevices() {
+      const box = $('admin-devices-list');
+      if (!box) return;
+      if (!isFirebaseReady || !fbDb) {
+        box.innerHTML = '<div class="text-slate-500 p-2">غير متصل بقاعدة البيانات حالياً.</div>';
+        return;
+      }
+      box.innerHTML = '<div class="text-slate-400 p-2">جاري تحميل قائمة الطلاب...</div>';
+      try {
+        const snap = await fbDb.collection('users').orderBy('xp', 'desc').limit(100).get();
+        if (snap.empty) {
+          box.innerHTML = '<div class="text-slate-500 p-2">لا يوجد طلاب مسجلين بعد.</div>';
+          return;
+        }
+        box.innerHTML = snap.docs.map((doc) => {
+          const d = doc.data() || {};
+          const dev = d.activeDeviceId ? (d.activeDeviceLabel || 'جهاز مرتبط') : 'غير مرتبط';
+          return (
+            '<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">' +
+              '<div class="min-w-0 flex-1">' +
+                '<div class="font-bold truncate">' + (d.name || d.email || doc.id) + '</div>' +
+                '<div class="text-[11px] text-slate-500 truncate" dir="ltr">' + (d.email || '') + ' • ' + dev + '</div>' +
+              '</div>' +
+              (d.activeDeviceId && d.email !== OWNER_EMAIL
+                ? '<button type="button" data-reset-device="' + doc.id + '" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 font-bold text-[11px] shrink-0 hover:bg-rose-100">فك الجهاز</button>'
+                : '<span class="text-[10px] text-slate-400 shrink-0">' + (d.email === OWNER_EMAIL ? 'المالك' : 'متاح') + '</span>') +
+            '</div>'
+          );
+        }).join('');
+      } catch (e) {
+        box.innerHTML = '<div class="text-rose-500 p-2">تعذر تحميل القائمة. تأكد من تسجيل الدخول بحساب المالك.</div>';
+      }
+    }
+
+    // Email & Password Sign-In / Sign-Up
+    async function handleEmailAuth(isSignUp) {
+      if (!isFirebaseReady || !fbAuth) {
+        showToast(isAr() ? 'خدمة تسجيل الدخول غير متاحة حالياً.' : 'Auth service unavailable.', 'warn');
+        return;
+      }
+      const email = ($('login-email-input').value || '').trim();
+      const password = ($('login-password-input').value || '').trim();
+      const name = ($('login-name-input').value || '').trim();
+      if (!email || !password) {
+        showToast(isAr() ? 'اكتب البريد الإلكتروني وكلمة المرور.' : 'Enter email and password.', 'warn');
+        return;
+      }
+      if (isSignUp && password.length < 6) {
+        showToast(isAr() ? 'كلمة المرور لازم تكون 6 أحرف أو أرقام على الأقل.' : 'Password must be at least 6 characters.', 'warn');
+        return;
+      }
+      try {
+        const cred = isSignUp
+          ? await fbAuth.createUserWithEmailAndPassword(email, password)
+          : await fbAuth.signInWithEmailAndPassword(email, password);
+        const u = cred.user;
+        if (isSignUp && name) {
+          try { await u.updateProfile({ displayName: name }); } catch (e) {}
+        }
+        const ok = await enforceSingleDevice(u);
+        if (!ok) return;
+        state.user = {
+          uid: u.uid,
+          name: name || u.displayName || email.split('@')[0],
+          email: u.email,
+          photoURL: u.photoURL || '',
+        };
+        if (u.email === OWNER_EMAIL) state.adminUnlocked = true;
+        saveState();
+        await syncUserToFirestore();
+        await loadContentFromFirestore();
+        await loadLiveLeaderboard();
+        loadLiveNotifications();
+        enterPortalUI();
+        applyThemeAndLang();
+        switchTab('dashboard');
+        showToast(isAr() ? ('مرحباً يا ' + state.user.name) : ('Welcome, ' + state.user.name), 'success');
+      } catch (err) {
+        const code = (err && err.code) || '';
+        let msg = isAr() ? 'تعذر تسجيل الدخول، تأكد من البيانات.' : 'Sign-in failed.';
+        if (code === 'auth/wrong-password' || code === 'auth/invalid-credential') msg = isAr() ? 'البريد الإلكتروني أو كلمة المرور غير صحيحة.' : 'Incorrect email or password.';
+        else if (code === 'auth/email-already-in-use') msg = isAr() ? 'هذا البريد مسجل بالفعل — اضغط «دخول بالبريد».' : 'Email already registered — click Sign In.';
+        else if (code === 'auth/user-not-found') msg = isAr() ? 'الحساب غير موجود — اضغط «إنشاء حساب جديد».' : 'Account not found — create a new account.';
+        else if (code === 'auth/operation-not-allowed') msg = isAr() ? 'يجب تفعيل Email/Password من Firebase Authentication أولاً.' : 'Enable Email/Password in Firebase Console first.';
+        else if (code === 'auth/user-disabled') msg = isAr() ? 'تم تعطيل هذا الحساب من قِبل المشرف.' : 'This account has been disabled.';
+        showToast(msg, 'warn');
+      }
+    }
+
+    const emailSignInBtn = $('email-signin-btn');
+    if (emailSignInBtn) emailSignInBtn.addEventListener('click', () => handleEmailAuth(false));
+    const emailSignUpBtn = $('email-signup-btn');
+    if (emailSignUpBtn) emailSignUpBtn.addEventListener('click', () => handleEmailAuth(true));
+
+    document.addEventListener('click', async (e) => {
+      if (e.target.closest('#refresh-devices-btn')) {
+        renderAdminDevices();
+        return;
+      }
+      const rd = e.target.closest('[data-reset-device]');
+      if (rd) {
+        const uid = rd.getAttribute('data-reset-device');
+        if (!isFirebaseReady || !fbDb) return;
+        try {
+          await fbDb.collection('users').doc(uid).set({ activeDeviceId: '', activeDeviceLabel: '' }, { merge: true });
+          showToast(isAr() ? 'تم فك ارتباط الجهاز — يقدر الطالب يسجل من جهاز جديد الآن.' : 'Device reset successfully.', 'success');
+          renderAdminDevices();
+        } catch (err) {
+          showToast(isAr() ? 'تعذر فك الجهاز. تأكد من قواعد Firestore للمالك.' : 'Failed to reset device.', 'warn');
+        }
+        return;
+      }
+      if (e.target.closest('#save-admin-code-btn')) {
+        const newCode = ($('new-admin-code-input').value || '').trim();
+        if (newCode.length < 4) {
+          showToast(isAr() ? 'الكود الجديد لازم يكون 4 أحرف أو أرقام على الأقل.' : 'Admin code must be at least 4 characters.', 'warn');
+          return;
+        }
+        const hash = await sha256Hex(newCode);
+        localStorage.setItem(ADMIN_HASH_KEY, hash);
+        $('new-admin-code-input').value = '';
+        if (isFirebaseReady && fbDb && state.user && state.user.email === OWNER_EMAIL) {
+          try {
+            await fbDb.collection('content').doc('security').set({ adminHash: hash, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+            showToast(isAr() ? 'تم تغيير كود المشرف وحفظه مشفّراً بنجاح ✓' : 'Admin code updated securely ✓', 'success');
+            return;
+          } catch (err) {}
+        }
+        showToast(isAr() ? 'تم حفظ الكود الجديد محلياً (سجّل بحساب المالك لمزامنته للجميع).' : 'Saved locally.', 'info');
+        return;
       }
     });
 
@@ -9506,6 +9155,57 @@
     boot();
   </script>
 
+
+  <!-- AI Study Assistant FAB & Drawer -->
+  <div id="ai-helper-wrapper" class="hidden">
+    <button id="ai-helper-fab" type="button"
+            aria-label="مساعد الذكاء الاصطناعي للمذاكرة"
+            class="fixed bottom-14 right-4 z-[46] flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-l from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white shadow-xl shadow-cyan-900/30 text-xs sm:text-sm font-bold transition active:scale-95">
+      <i data-lucide="bot" class="w-5 h-5"></i>
+      <span data-i18n="aiFabLabel">مساعد المذاكرة</span>
+    </button>
+
+    <div id="ai-helper-panel"
+         class="hidden fixed bottom-28 right-4 z-[48] w-[calc(100vw-2rem)] sm:w-96 h-[68vh] max-h-[540px] bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col overflow-hidden fade-up">
+      <!-- Header -->
+      <div class="px-4 py-3 bg-gradient-to-l from-slate-900 to-cyan-950 text-white flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shrink-0">
+            <i data-lucide="bot" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold truncate" data-i18n="aiTitle">مساعد المذاكرة الذكي</div>
+            <div class="text-[10px] text-cyan-200/80 truncate" data-i18n="aiSubtitle">يشرحلك أي جزء أو سؤال من مواد الترم</div>
+          </div>
+        </div>
+        <button id="ai-helper-close" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Messages -->
+      <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50 dark:bg-slate-950/50 custom-scroll text-xs leading-relaxed"></div>
+
+      <!-- Quick Suggestions -->
+      <div class="px-3 py-2 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+        <button type="button" data-ai-chip="CIA Triad" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">CIA Triad</button>
+        <button type="button" data-ai-chip="القانون 175" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">القانون 175</button>
+        <button type="button" data-ai-chip="Propositions" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">Propositions</button>
+        <button type="button" data-ai-chip="Logic Gates" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">Logic Gates</button>
+        <button type="button" data-ai-chip="Newton Laws" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">Newton Laws</button>
+        <button type="button" data-ai-chip="Domain" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">Domain</button>
+      </div>
+
+      <!-- Input -->
+      <form id="ai-chat-form" class="p-2.5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2 shrink-0">
+        <input id="ai-chat-input" type="text" placeholder="اكتب السؤال أو المفهوم اللي عايز شرحه..."
+               class="flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+        <button type="submit" class="p-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white transition shrink-0">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
 
   <!-- Always-Visible Fixed Footer -->
   <footer dir="ltr" class="fixed bottom-0 inset-x-0 z-[45] bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 px-4 py-2 text-center shadow-[0_-2px_10px_rgba(15,23,42,0.06)]">
