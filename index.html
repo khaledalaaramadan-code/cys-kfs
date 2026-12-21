@@ -101,7 +101,7 @@
       <div class="space-y-3 mb-6">
         <div>
           <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1" data-i18n="studentNameLabel">اسم الطالب (كما سيظهر في الترتيب)</label>
-          <input id="login-name-input" type="text" placeholder="اكتب اسمك الكامل" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+          <input id="login-name-input" type="text" data-i18n-placeholder="loginNamePh" placeholder="اكتب اسمك الكامل" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1" data-i18n="googleEmailLabel">البريد الإلكتروني</label>
@@ -115,16 +115,16 @@
 
       <div id="login-step-1" class="space-y-2.5">
         <div class="grid grid-cols-2 gap-2">
-          <button id="email-signin-btn" type="button" class="py-2.5 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition shadow">
+          <button id="email-signin-btn" type="button" data-i18n="emailSignInBtn" class="py-2.5 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition shadow">
             دخول بالبريد
           </button>
-          <button id="email-signup-btn" type="button" class="py-2.5 px-3 rounded-xl border border-cyan-500/50 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-50 dark:hover:bg-cyan-950/50 font-bold text-xs transition">
+          <button id="email-signup-btn" type="button" data-i18n="emailSignUpBtn" class="py-2.5 px-3 rounded-xl border border-cyan-500/50 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-50 dark:hover:bg-cyan-950/50 font-bold text-xs transition">
             إنشاء حساب جديد
           </button>
         </div>
         <div class="flex items-center gap-2 text-[11px] text-slate-400 py-0.5">
           <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
-          <span>أو</span>
+          <span data-i18n="orDivider">أو</span>
           <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
         </div>
         <button id="google-login-btn" class="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 font-bold text-sm transition shadow-lg">
@@ -230,7 +230,7 @@
               <div id="user-name-display" class="text-xs font-bold text-white truncate">طالب</div>
               <div id="user-email-display" class="text-[11px] text-slate-400 truncate" dir="ltr">student@gmail.com</div>
             </div>
-            <button id="logout-btn" title="تسجيل الخروج" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition">
+            <button id="logout-btn" data-i18n-title="logoutTitle" title="تسجيل الخروج" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition">
               <i data-lucide="log-out" class="w-4 h-4"></i>
             </button>
           </div>
@@ -440,8 +440,8 @@
               <table class="w-full text-sm">
                 <thead class="bg-slate-50 dark:bg-slate-950 text-slate-500 dark:text-slate-400 text-xs">
                   <tr>
-                    <th class="px-4 py-3 text-right font-bold" data-i18n="colRank">الترتيب</th>
-                    <th class="px-4 py-3 text-right font-bold" data-i18n="colStudent">الطالب</th>
+                    <th class="px-4 py-3 text-start font-bold" data-i18n="colRank">الترتيب</th>
+                    <th class="px-4 py-3 text-start font-bold" data-i18n="colStudent">الطالب</th>
                     <th class="px-4 py-3 text-center font-bold" data-i18n="colFiles">الملفات</th>
                     <th class="px-4 py-3 text-center font-bold" data-i18n="colAvg">المتوسط</th>
                     <th class="px-4 py-3 text-center font-bold" data-i18n="colXP">النقاط (XP)</th>
@@ -502,12 +502,12 @@
             <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3">
               <h3 class="font-bold text-sm flex items-center gap-2">
                 <i data-lucide="key-round" class="w-4 h-4 text-amber-500"></i>
-                <span>تغيير كود المشرف</span>
+                <span data-i18n="adminCodeTitle">تغيير كود المشرف</span>
               </h3>
-              <p class="text-xs text-slate-500">يُحفظ الكود مشفّراً (SHA-256) في قاعدة البيانات ولن يظهر أبداً في كود الموقع.</p>
+              <p class="text-xs text-slate-500" data-i18n="adminCodeDesc">يُحفظ الكود مشفّراً (SHA-256) في قاعدة البيانات ولن يظهر أبداً في كود الموقع.</p>
               <div class="flex flex-col sm:flex-row gap-2">
-                <input id="new-admin-code-input" type="password" placeholder="أدخل كود المشرف الجديد (4 أحرف أو أرقام على الأقل)" class="flex-1 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
-                <button id="save-admin-code-btn" type="button" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">حفظ الكود الجديد</button>
+                <input id="new-admin-code-input" type="password" data-i18n-placeholder="adminCodePh" placeholder="أدخل كود المشرف الجديد (4 أحرف أو أرقام على الأقل)" class="flex-1 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                <button id="save-admin-code-btn" type="button" data-i18n="saveAdminCodeBtn" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">حفظ الكود الجديد</button>
               </div>
             </div>
 
@@ -516,9 +516,9 @@
               <div class="flex items-center justify-between gap-2">
                 <h3 class="font-bold text-sm flex items-center gap-2">
                   <i data-lucide="smartphone" class="w-4 h-4 text-cyan-500"></i>
-                  <span>إدارة أجهزة الطلاب (جهاز واحد لكل حساب)</span>
+                  <span data-i18n="deviceMgrTitle">إدارة أجهزة الطلاب (جهاز واحد لكل حساب)</span>
                 </h3>
-                <button id="refresh-devices-btn" type="button" class="text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline">تحديث</button>
+                <button id="refresh-devices-btn" type="button" data-i18n="refreshBtn" class="text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline">تحديث</button>
               </div>
               <div id="admin-devices-list" class="space-y-2 max-h-72 overflow-y-auto custom-scroll text-xs"></div>
             </div>
@@ -566,7 +566,7 @@
                   <option value="questions">بنك أسئلة / Question Bank</option>
                   <option value="lab">عملي / Lab</option>
                 </select>
-                <input id="new-file-url" type="url" dir="ltr" placeholder="رابط التحميل المباشر من Google Drive" class="md:col-span-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+                <input id="new-file-url" type="url" dir="ltr" data-i18n-placeholder="driveUrlPh" placeholder="رابط التحميل المباشر من Google Drive" class="md:col-span-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
               </div>
               <button id="add-file-btn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition" data-i18n="addFileBtn">إضافة للقائمة</button>
             </div>
@@ -627,6 +627,58 @@
       </div>
     </div>
   </div>
+
+    <!-- AI Study Assistant FAB & Drawer -->
+  <div id="ai-helper-wrapper" class="hidden">
+    <button id="ai-helper-fab" type="button"
+            aria-label="مساعد الذكاء الاصطناعي للمذاكرة"
+            class="fixed bottom-14 right-4 z-[46] flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-l from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white shadow-xl shadow-cyan-900/30 text-xs sm:text-sm font-bold transition active:scale-95">
+      <i data-lucide="bot" class="w-5 h-5"></i>
+      <span data-i18n="aiFabLabel">مساعد المذاكرة</span>
+    </button>
+
+    <div id="ai-helper-panel"
+         class="hidden fixed bottom-28 right-4 z-[48] w-[calc(100vw-2rem)] sm:w-96 h-[68vh] max-h-[540px] bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col overflow-hidden fade-up">
+      <!-- Header -->
+      <div class="px-4 py-3 bg-gradient-to-l from-slate-900 to-cyan-950 text-white flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shrink-0">
+            <i data-lucide="bot" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold truncate" data-i18n="aiTitle">مساعد المذاكرة الذكي</div>
+            <div class="text-[10px] text-cyan-200/80 truncate" data-i18n="aiSubtitle">يشرحلك أي جزء أو سؤال من مواد الترم</div>
+          </div>
+        </div>
+        <button id="ai-helper-close" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Messages -->
+      <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50 dark:bg-slate-950/50 custom-scroll text-xs leading-relaxed"></div>
+
+      <!-- Quick Suggestions -->
+      <div class="px-3 py-2 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+        <button type="button" data-ai-chip="CIA Triad" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">CIA Triad</button>
+        <button type="button" data-ai-chip="القانون 175" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">القانون 175</button>
+        <button type="button" data-ai-chip="Propositions" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">Propositions</button>
+        <button type="button" data-ai-chip="Logic Gates" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">Logic Gates</button>
+        <button type="button" data-ai-chip="Newton Laws" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">Newton Laws</button>
+        <button type="button" data-ai-chip="Domain" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">Domain</button>
+      </div>
+
+      <!-- Input -->
+      <div id="ai-chat-form" class="p-2.5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2 shrink-0">
+        <input id="ai-chat-input" type="text" data-i18n-placeholder="aiInputPh" placeholder="اكتب السؤال أو المفهوم اللي عايز شرحه..."
+               class="flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+        <button id="ai-chat-send-btn" type="button" class="p-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white transition shrink-0">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
 
   <script>
     // =========================================================================
@@ -733,6 +785,22 @@
         verifyOtpBtn: 'تأكيد الدخول',
         resendOtp: 'إرسال رمز تحقق جديد',
         openInsideApp: 'فتح داخل التطبيق',
+        passwordLabel: 'كلمة المرور (للدخول بالبريد أو إنشاء حساب)',
+        backStep: 'رجوع',
+        downloadOpen: 'تحميل / فتح',
+        loginNamePh: 'اكتب اسمك الكامل',
+        emailSignInBtn: 'دخول بالبريد',
+        emailSignUpBtn: 'إنشاء حساب جديد',
+        orDivider: 'أو',
+        adminCodeTitle: 'تغيير كود المشرف',
+        adminCodeDesc: 'يُحفظ الكود مشفّراً (SHA-256) في قاعدة البيانات ولن يظهر أبداً في كود الموقع.',
+        adminCodePh: 'أدخل كود المشرف الجديد (4 أحرف أو أرقام على الأقل)',
+        saveAdminCodeBtn: 'حفظ الكود الجديد',
+        deviceMgrTitle: 'إدارة أجهزة الطلاب (جهاز واحد لكل حساب)',
+        refreshBtn: 'تحديث',
+        aiInputPh: 'اكتب السؤال أو المفهوم اللي عايز شرحه...',
+        driveUrlPh: 'رابط التحميل المباشر من Google Drive',
+        logoutTitle: 'تسجيل الخروج',
       },
       en: {
         appName: 'CYS-KFS',
@@ -834,6 +902,22 @@
         verifyOtpBtn: 'Verify & Sign In',
         resendOtp: 'Send a new code',
         openInsideApp: 'Open in App',
+        passwordLabel: 'Password (for email sign-in or sign-up)',
+        backStep: 'Back',
+        downloadOpen: 'Download / Open',
+        loginNamePh: 'Enter your full name',
+        emailSignInBtn: 'Sign in with Email',
+        emailSignUpBtn: 'Create New Account',
+        orDivider: 'OR',
+        adminCodeTitle: 'Change Admin Code',
+        adminCodeDesc: 'Stored as a SHA-256 hash in the database and never exposed in the site source.',
+        adminCodePh: 'Enter new admin code (min 4 characters)',
+        saveAdminCodeBtn: 'Save New Code',
+        deviceMgrTitle: 'Student Device Manager (1 device per account)',
+        refreshBtn: 'Refresh',
+        aiInputPh: 'Ask about any concept or question...',
+        driveUrlPh: 'Direct Google Drive download link',
+        logoutTitle: 'Sign out',
       }
     };
 
@@ -7406,15 +7490,51 @@
         if (I18N[state.lang][key]) el.placeholder = I18N[state.lang][key];
       });
 
-      // Align sidebar edge for RTL/LTR
+      document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-title');
+        if (I18N[state.lang][key]) el.title = I18N[state.lang][key];
+      });
+      document.title = isAr()
+        ? 'CYS-KFS — قسم الأمن السيبراني | جامعة كفر الشيخ'
+        : 'CYS-KFS — Cybersecurity Dept | Kafr El-Sheikh University';
+
+      // Align sidebar edge and closed drawer direction for RTL/LTR
       const sb = $('sidebar');
+      const overlay = $('sidebar-overlay');
+      const drawerIsOpen = overlay && !overlay.classList.contains('hidden');
       if (isAr()) {
         sb.classList.remove('left-0', '-translate-x-full');
-        sb.classList.add('right-0');
-        if (!sb.classList.contains('lg:translate-x-0')) sb.classList.add('lg:translate-x-0');
+        sb.classList.add('right-0', 'lg:translate-x-0');
+        if (!drawerIsOpen) sb.classList.add('translate-x-full');
       } else {
         sb.classList.remove('right-0', 'translate-x-full');
-        sb.classList.add('left-0');
+        sb.classList.add('left-0', 'lg:translate-x-0');
+        if (!drawerIsOpen) sb.classList.add('-translate-x-full');
+      }
+
+      // Align notification dropdown inward so it never clips off-screen in LTR
+      const np = $('notif-panel');
+      if (np) {
+        if (isAr()) {
+          np.classList.remove('right-0');
+          np.classList.add('left-0');
+        } else {
+          np.classList.remove('left-0');
+          np.classList.add('right-0');
+        }
+      }
+
+      // Place AI Study Assistant on the side opposite the sidebar
+      const aiFab = $('ai-helper-fab');
+      const aiPanel = $('ai-helper-panel');
+      if (aiFab && aiPanel) {
+        if (isAr()) {
+          aiFab.classList.remove('right-4'); aiFab.classList.add('left-4');
+          aiPanel.classList.remove('right-4'); aiPanel.classList.add('left-4');
+        } else {
+          aiFab.classList.remove('left-4'); aiFab.classList.add('right-4');
+          aiPanel.classList.remove('left-4'); aiPanel.classList.add('right-4');
+        }
       }
       renderAll();
     }
@@ -8131,8 +8251,7 @@
       };
       $('page-title').textContent = titles[tab] || t('appName');
       // Close mobile sidebar
-      $('sidebar').classList.add('translate-x-full');
-      $('sidebar-overlay').classList.add('hidden');
+      closeMobileSidebar();
       if (tab === 'dashboard') renderDashboard();
       if (tab === 'leaderboard') renderLeaderboard();
       if (window.lucide) lucide.createIcons();
@@ -8183,7 +8302,7 @@
       if (!state.user) return;
       $('login-screen').classList.add('hidden');
       $('app-shell').classList.remove('hidden');
-      const aiW = $('ai-helper-wrapper'); if (aiW) aiW.classList.remove('hidden');
+      const aiW = $('ai-helper-wrapper'); if (aiW) { aiW.classList.remove('hidden'); if (window.lucide) lucide.createIcons(); }
       $('user-name-display').textContent = state.user.name;
       $('user-email-display').textContent = state.user.email;
       $('user-avatar').textContent = state.user.name.trim().charAt(0).toUpperCase() || 'S';
@@ -8327,18 +8446,19 @@
       applyThemeAndLang();
     });
 
+    function closeMobileSidebar() {
+      const sb = $('sidebar');
+      if (!sb) return;
+      sb.classList.remove('translate-x-full', '-translate-x-full');
+      sb.classList.add(isAr() ? 'translate-x-full' : '-translate-x-full');
+      $('sidebar-overlay').classList.add('hidden');
+    }
     $('open-sidebar-btn').addEventListener('click', () => {
       $('sidebar').classList.remove('translate-x-full', '-translate-x-full');
       $('sidebar-overlay').classList.remove('hidden');
     });
-    $('close-sidebar-btn').addEventListener('click', () => {
-      $('sidebar').classList.add('translate-x-full');
-      $('sidebar-overlay').classList.add('hidden');
-    });
-    $('sidebar-overlay').addEventListener('click', () => {
-      $('sidebar').classList.add('translate-x-full');
-      $('sidebar-overlay').classList.add('hidden');
-    });
+    $('close-sidebar-btn').addEventListener('click', closeMobileSidebar);
+    $('sidebar-overlay').addEventListener('click', closeMobileSidebar);
 
     document.querySelectorAll('.nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
@@ -9181,57 +9301,6 @@
     boot();
   </script>
 
-
-  <!-- AI Study Assistant FAB & Drawer -->
-  <div id="ai-helper-wrapper" class="hidden">
-    <button id="ai-helper-fab" type="button"
-            aria-label="مساعد الذكاء الاصطناعي للمذاكرة"
-            class="fixed bottom-14 right-4 z-[46] flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-l from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white shadow-xl shadow-cyan-900/30 text-xs sm:text-sm font-bold transition active:scale-95">
-      <i data-lucide="bot" class="w-5 h-5"></i>
-      <span data-i18n="aiFabLabel">مساعد المذاكرة</span>
-    </button>
-
-    <div id="ai-helper-panel"
-         class="hidden fixed bottom-28 right-4 z-[48] w-[calc(100vw-2rem)] sm:w-96 h-[68vh] max-h-[540px] bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col overflow-hidden fade-up">
-      <!-- Header -->
-      <div class="px-4 py-3 bg-gradient-to-l from-slate-900 to-cyan-950 text-white flex items-center justify-between gap-2 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-8 h-8 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shrink-0">
-            <i data-lucide="bot" class="w-4 h-4"></i>
-          </div>
-          <div class="min-w-0">
-            <div class="text-xs font-extrabold truncate" data-i18n="aiTitle">مساعد المذاكرة الذكي</div>
-            <div class="text-[10px] text-cyan-200/80 truncate" data-i18n="aiSubtitle">يشرحلك أي جزء أو سؤال من مواد الترم</div>
-          </div>
-        </div>
-        <button id="ai-helper-close" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <!-- Messages -->
-      <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50 dark:bg-slate-950/50 custom-scroll text-xs leading-relaxed"></div>
-
-      <!-- Quick Suggestions -->
-      <div class="px-3 py-2 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
-        <button type="button" data-ai-chip="CIA Triad" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">CIA Triad</button>
-        <button type="button" data-ai-chip="القانون 175" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">القانون 175</button>
-        <button type="button" data-ai-chip="Propositions" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">Propositions</button>
-        <button type="button" data-ai-chip="Logic Gates" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">Logic Gates</button>
-        <button type="button" data-ai-chip="Newton Laws" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">Newton Laws</button>
-        <button type="button" data-ai-chip="Domain" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950 text-[11px] font-semibold">Domain</button>
-      </div>
-
-      <!-- Input -->
-      <div id="ai-chat-form" class="p-2.5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2 shrink-0">
-        <input id="ai-chat-input" type="text" placeholder="اكتب السؤال أو المفهوم اللي عايز شرحه..."
-               class="flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500" />
-        <button id="ai-chat-send-btn" type="button" class="p-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white transition shrink-0">
-          <i data-lucide="send" class="w-4 h-4"></i>
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- Always-Visible Fixed Footer -->
   <footer dir="ltr" class="fixed bottom-0 inset-x-0 z-[45] bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 px-4 py-2 text-center shadow-[0_-2px_10px_rgba(15,23,42,0.06)]">
