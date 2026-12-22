@@ -9024,7 +9024,18 @@
       try {
         const doc = await fbDb.collection('content').doc('master_y1s1').get();
         if (doc.exists && doc.data().files && doc.data().subjects) {
-          state.data = doc.data();
+          const remote = doc.data();
+          const mergedFiles = Array.isArray(remote.files) ? remote.files.slice() : [];
+          const fileIds = new Set(mergedFiles.map((f) => f && f.id));
+          (DEFAULT_DATA.files || []).forEach((df) => {
+            if (df && !fileIds.has(df.id)) mergedFiles.unshift(structuredClone(df));
+          });
+          const mergedQuizzes = Array.isArray(remote.quizzes) ? remote.quizzes.slice() : [];
+          const quizIds = new Set(mergedQuizzes.map((q) => q && q.id));
+          (DEFAULT_DATA.quizzes || []).forEach((dq) => {
+            if (dq && !quizIds.has(dq.id)) mergedQuizzes.unshift(structuredClone(dq));
+          });
+          state.data = { ...remote, files: mergedFiles, quizzes: mergedQuizzes };
           saveState();
           renderAll();
         }
