@@ -286,6 +286,15 @@
 
       <!-- Views Container -->
       <main class="flex-1 p-4 lg:p-8 pb-16 lg:pb-16 max-w-7xl w-full mx-auto space-y-6">
+        <!-- Dismissible Top Notification Banner -->
+        <div id="notif-top-banner" class="hidden bg-amber-50 dark:bg-amber-950/60 border border-amber-300/80 dark:border-amber-700/70 rounded-2xl px-4 py-3 flex items-start sm:items-center justify-between gap-3 text-xs shadow-sm">
+          <div id="notif-top-banner-body" class="flex items-start sm:items-center gap-2.5 text-amber-950 dark:text-amber-100 min-w-0 flex-1 cursor-pointer">
+            <i data-lucide="megaphone" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5 sm:mt-0"></i>
+            <span id="notif-top-banner-text" class="font-semibold leading-relaxed break-words"></span>
+          </div>
+          <button id="notif-top-banner-close" type="button" aria-label="Close notification" title="إغلاق" class="w-7 h-7 rounded-lg flex items-center justify-center text-amber-700 dark:text-amber-300 hover:bg-amber-200/70 dark:hover:bg-amber-900/70 font-black text-base leading-none shrink-0 transition">×</button>
+        </div>
+
         <!-- Sample Data Notice Banner -->
         <div id="drive-banner" class="bg-cyan-50 dark:bg-cyan-950/50 border border-cyan-200 dark:border-cyan-800/70 rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <div class="flex items-start sm:items-center gap-2.5 text-cyan-900 dark:text-cyan-100">
@@ -9304,6 +9313,24 @@
       $('admin-drive-input').value = state.data.masterDriveUrl || '';
     }
 
+    const DISMISSED_NOTIF_KEY = 'cys_kfs_dismissed_notif_key';
+    const NOTIF_REAPPEAR_MS = 12 * 60 * 60 * 1000; // Reappear every 12 hours
+    function getLatestNotifKey(n) {
+      if (!n) return '';
+      return String(n.id || n.ts || n.ar || n.en || '');
+    }
+    function isNotifBannerDismissed(key) {
+      try {
+        const raw = localStorage.getItem(DISMISSED_NOTIF_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.key === key) {
+          return (Date.now() - (Number(parsed.ts) || 0)) < NOTIF_REAPPEAR_MS;
+        }
+      } catch (e) {}
+      return false;
+    }
+
     function renderNotifications() {
       const unread = state.notifications.filter((n) => !n.read).length;
       $('notif-dot').classList.toggle('hidden', unread === 0);
@@ -9312,7 +9339,39 @@
           ${isAr() ? n.ar : n.en}
         </div>
       `).join('');
+
+      const banner = $('notif-top-banner');
+      const bannerText = $('notif-top-banner-text');
+      if (banner && bannerText) {
+        const latest = state.notifications && state.notifications[0];
+        const key = getLatestNotifKey(latest);
+        if (latest && key && !isNotifBannerDismissed(key) && !latest.read) {
+          bannerText.textContent = isAr() ? (latest.ar || latest.en) : (latest.en || latest.ar);
+          banner.classList.remove('hidden');
+          banner.setAttribute('data-notif-key', key);
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
     }
+
+    document.addEventListener('click', (e) => {
+      const closeBtn = e.target.closest && e.target.closest('#notif-top-banner-close');
+      if (closeBtn) {
+        const banner = $('notif-top-banner');
+        if (banner) {
+          const key = banner.getAttribute('data-notif-key') || '';
+          try { if (key) localStorage.setItem(DISMISSED_NOTIF_KEY, JSON.stringify({ key, ts: Date.now() })); } catch (err) {}
+          banner.classList.add('hidden');
+        }
+        return;
+      }
+      const bodyEl = e.target.closest && e.target.closest('#notif-top-banner-body');
+      if (bodyEl) {
+        const panel = $('notif-panel');
+        if (panel) panel.classList.remove('hidden');
+      }
+    });
 
     function renderDashboard() {
       const st = computeStats();
@@ -10118,47 +10177,77 @@
     }
 
     // Event Listeners
+    async function finishGoogleSignInUser(u) {
+      if (!u) return;
+      const devOk = await enforceSingleDevice(u);
+      if (!devOk) return;
+      state.user = {
+        uid: u.uid,
+        name: u.displayName || ($('login-name-input') && $('login-name-input').value.trim()) || u.email.split('@')[0],
+        email: u.email,
+        photoURL: u.photoURL || '',
+      };
+      if (u.email === OWNER_EMAIL) state.adminUnlocked = true;
+      saveState();
+      try {
+        const snap = await fbDb.collection('users').doc(u.uid).get();
+        if (snap.exists) {
+          const d = snap.data();
+          if (Array.isArray(d.completedFiles)) state.completedFiles = d.completedFiles;
+          if (Array.isArray(d.bookmarkedFiles)) state.bookmarkedFiles = d.bookmarkedFiles;
+          if (Array.isArray(d.bookmarkedQuestions)) state.bookmarkedQuestions = d.bookmarkedQuestions;
+          if (d.quizHistory && typeof d.quizHistory === 'object') state.quizHistory = d.quizHistory;
+          saveState();
+        }
+      } catch (e) {}
+      await syncUserToFirestore();
+      await loadContentFromFirestore();
+      await loadLiveLeaderboard();
+      loadLiveNotifications();
+      boot();
+      showToast(isAr() ? `تم تسجيل الدخول بنجاح بـ Google! مرحباً يا ${state.user.name}` : `Signed in with Google! Welcome, ${state.user.name}`, 'success');
+    }
+
+    function isInAppBrowser() {
+      const ua = navigator.userAgent || '';
+      return /FBAN|FBAV|Instagram|WhatsApp|Telegram|Line|Snapchat|Twitter|wv\)/i.test(ua);
+    }
+
+    if (isFirebaseReady && fbAuth && typeof fbAuth.getRedirectResult === 'function') {
+      fbAuth.getRedirectResult().then((res) => {
+        if (res && res.user) finishGoogleSignInUser(res.user);
+      }).catch(() => {});
+    }
+
     $('google-login-btn').addEventListener('click', async () => {
       if (!isFirebaseReady || !fbAuth) {
         showToast(isAr() ? 'خدمة تسجيل الدخول بـ Google غير متاحة حالياً.' : 'Google Sign-In unavailable.', 'warn');
         return;
       }
+      if (isInAppBrowser()) {
+        showToast(
+          isAr()
+            ? 'أنت فاتح الرابط من متصفح داخلي (واتساب/فيسبوك) وجوجل بيحجبه — اضغط (فتح في Chrome أو Safari) أو استخدم البريد وكلمة المرور.'
+            : 'Google blocks in-app browsers. Open in Chrome/Safari or use email & password.',
+          'warn'
+        );
+        return;
+      }
+      const provider = new firebase.auth.GoogleAuthProvider();
       try {
-        const provider = new firebase.auth.GoogleAuthProvider();
         const result = await fbAuth.signInWithPopup(provider);
-        const u = result.user;
-        const devOk = await enforceSingleDevice(u);
-        if (!devOk) return;
-        state.user = {
-          uid: u.uid,
-          name: u.displayName || $('login-name-input').value.trim() || u.email.split('@')[0],
-          email: u.email,
-          photoURL: u.photoURL || '',
-        };
-        if (u.email === OWNER_EMAIL) state.adminUnlocked = true;
-        saveState();
-        try {
-          const snap = await fbDb.collection('users').doc(u.uid).get();
-          if (snap.exists) {
-            const d = snap.data();
-            if (Array.isArray(d.completedFiles)) state.completedFiles = d.completedFiles;
-            if (Array.isArray(d.bookmarkedFiles)) state.bookmarkedFiles = d.bookmarkedFiles;
-            if (Array.isArray(d.bookmarkedQuestions)) state.bookmarkedQuestions = d.bookmarkedQuestions;
-            if (d.quizHistory && typeof d.quizHistory === 'object') state.quizHistory = d.quizHistory;
-            saveState();
-          }
-        } catch (e) {}
-        await syncUserToFirestore();
-        await loadContentFromFirestore();
-        await loadLiveLeaderboard();
-        loadLiveNotifications();
-        boot();
-        showToast(isAr() ? `تم تسجيل الدخول بنجاح بـ Google! مرحباً يا ${state.user.name}` : `Signed in with Google! Welcome, ${state.user.name}`, 'success');
+        await finishGoogleSignInUser(result.user);
       } catch (err) {
         const code = (err && err.code) || '';
+        if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+          try {
+            showToast(isAr() ? 'جاري التحويل لتسجيل الدخول بـ Google...' : 'Redirecting to Google Sign-In...', 'info');
+            await fbAuth.signInWithRedirect(provider);
+            return;
+          } catch (e2) {}
+        }
         let msg = isAr() ? 'تعذر تسجيل الدخول بحساب Google. حاول مرة أخرى أو استخدم البريد وكلمة المرور.' : 'Google sign-in failed. Please retry or use email and password.';
-        if (code === 'auth/popup-blocked') msg = isAr() ? 'المتصفح حجب نافذة تسجيل Google — اسمح بالنوافذ المنبثقة وحاول مرة أخرى.' : 'Popup blocked — please allow popups and try again.';
-        else if (code === 'auth/user-disabled') msg = isAr() ? 'تم تعطيل هذا الحساب من قِبل المشرف.' : 'This account has been disabled.';
+        if (code === 'auth/user-disabled') msg = isAr() ? 'تم تعطيل هذا الحساب من قِبل المشرف.' : 'This account has been disabled.';
         else if (code === 'auth/popup-closed-by-user') msg = isAr() ? 'تم إغلاق نافذة تسجيل الدخول قبل الإكمال.' : 'Sign-in popup closed.';
         showToast(msg, 'warn');
       }
