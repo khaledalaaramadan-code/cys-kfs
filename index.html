@@ -607,8 +607,7 @@
                 </select>
                 <input id="nq-title-ar" type="text" placeholder="عنوان الامتحان الجديد (عربي)" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
                 <input id="nq-title-en" type="text" dir="ltr" placeholder="Quiz Title (English, optional)" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
-                <select id="nq-subject" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"></select>
-                <input id="nq-duration" type="number" min="1" max="240" value="20" placeholder="المدة بالدقائق" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+                <select id="nq-subject" class="md:col-span-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"></select>
               </div>
 
               <!-- Bulk paste converter -->
@@ -9812,15 +9811,8 @@
         : `${currentQuiz.questions.length} questions`;
 
       clearInterval(quizTimerInterval);
+      quizTimerInterval = null;
       updateTimerText();
-      quizTimerInterval = setInterval(() => {
-        quizSecondsLeft--;
-        updateTimerText();
-        if (quizSecondsLeft <= 0) {
-          clearInterval(quizTimerInterval);
-          finishQuiz();
-        }
-      }, 1000);
 
       renderQuizQuestion();
     }
@@ -10541,7 +10533,7 @@
       const titleAr = ($('nq-title-ar') && $('nq-title-ar').value.trim()) || (isAr() ? `امتحان تفاعلي (${new Date().toLocaleDateString('ar-EG')})` : `Interactive Quiz`);
       const titleEn = ($('nq-title-en') && $('nq-title-en').value.trim()) || titleAr;
       const subjectId = ($('nq-subject') && $('nq-subject').value) || (state.data.subjects[0] && state.data.subjects[0].id) || 'cys';
-      const durationMin = Math.max(1, Number($('nq-duration') && $('nq-duration').value) || Math.max(10, questions.length));
+      const durationMin = 0;
       const newQuiz = {
         id: 'quiz_' + Date.now(),
         subjectId,
