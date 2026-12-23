@@ -10437,9 +10437,10 @@
           return arr.filter((q) => q && (q.promptAr || q.promptEn || q.prompt)).map((q, idx) => {
             const pAr = q.promptAr || q.prompt || q.promptEn;
             const pEn = q.promptEn || q.prompt || q.promptAr;
+            const qType = q.type === 'tf' ? 'tf' : (q.type === 'essay' ? 'essay' : 'mcq');
             const base = {
               id: q.id || ('cq_' + Date.now() + '_' + idx),
-              type: q.type === 'tf' ? 'tf' : 'mcq',
+              type: qType,
               promptAr: String(pAr),
               promptEn: String(pEn),
               explainAr: String(q.explainAr || q.explain || ''),
@@ -10447,6 +10448,9 @@
             };
             if (base.type === 'tf') {
               base.answerBool = Boolean(q.answerBool !== undefined ? q.answerBool : q.answer);
+            } else if (base.type === 'essay') {
+              base.modelAnswerAr = String(q.modelAnswerAr || q.modelAnswer || q.answer || q.modelAnswerEn || '');
+              base.modelAnswerEn = String(q.modelAnswerEn || q.modelAnswer || q.answer || q.modelAnswerAr || '');
             } else {
               const optsAr = Array.isArray(q.optionsAr) ? q.optionsAr : (Array.isArray(q.options) ? q.options : []);
               const optsEn = Array.isArray(q.optionsEn) ? q.optionsEn : optsAr;
