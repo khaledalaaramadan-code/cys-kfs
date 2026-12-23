@@ -9274,7 +9274,7 @@
     }
 
     const STORAGE_KEY = 'kfs_cyber_portal_v6';
-    const CONTENT_VERSION = 14;
+    const CONTENT_VERSION = 15;
 
     function loadState() {
       try {
@@ -10395,6 +10395,7 @@
       authListenerAttached = true;
       fbAuth.onAuthStateChanged(async (u) => {
         if (!u) {
+          stopDeviceSessionWatcher();
           // Kick out any stale/unauthorized local session without real Firebase Auth
           if (state.user) {
             state.user = null;
@@ -10527,7 +10528,15 @@
       }
     });
 
-    $('logout-btn').addEventListener('click', () => {
+    $('logout-btn').addEventListener('click', async () => {
+      const uid = state.user && state.user.uid;
+      const email = state.user && state.user.email;
+      stopDeviceSessionWatcher();
+      if (uid && email !== OWNER_EMAIL && isFirebaseReady && fbDb) {
+        try {
+          await fbDb.collection('users').doc(uid).set({ activeDeviceId: '', activeDeviceLabel: '' }, { merge: true });
+        } catch (e) {}
+      }
       try { if (fbAuth) fbAuth.signOut(); } catch (e) {}
       state.user = null;
       state.adminUnlocked = false;
@@ -11442,37 +11451,54 @@
       return 'Browser';
     }
 
-    async function enforceSingleDevice(fbUser) {
-      if (!fbUser || !isFirebaseReady || !fbDb) return true;
-      if (fbUser.email === OWNER_EMAIL) return true; // Owner exempt
+    let deviceWatcherUnsub = null;
+    let deviceWatcherUid = null;
+
+    function stopDeviceSessionWatcher() {
+      if (typeof deviceWatcherUnsub === 'function') {
+        try { deviceWatcherUnsub(); } catch (e) {}
+      }
+      deviceWatcherUnsub = null;
+      deviceWatcherUid = null;
+    }
+
+    function startDeviceSessionWatcher(fbUser) {
+      if (!fbUser || !isFirebaseReady || !fbDb) return;
+      if (fbUser.email === OWNER_EMAIL) return; // Owner exempt
+      if (deviceWatcherUid === fbUser.uid && deviceWatcherUnsub) return;
+      stopDeviceSessionWatcher();
       const myDeviceId = getDeviceId();
+      deviceWatcherUid = fbUser.uid;
       try {
-        const ref = fbDb.collection('users').doc(fbUser.uid);
-        const snap = await ref.get();
-        if (snap.exists) {
+        deviceWatcherUnsub = fbDb.collection('users').doc(fbUser.uid).onSnapshot((snap) => {
+          if (!snap.exists || (snap.metadata && snap.metadata.hasPendingWrites)) return;
           const d = snap.data() || {};
           if (d.activeDeviceId && d.activeDeviceId !== myDeviceId) {
-            try { await fbAuth.signOut(); } catch (e) {}
+            stopDeviceSessionWatcher();
+            try { if (fbAuth) fbAuth.signOut(); } catch (e) {}
             state.user = null;
             state.adminUnlocked = false;
             saveState();
             $('app-shell').classList.add('hidden');
             const aiW = $('ai-helper-wrapper'); if (aiW) aiW.classList.add('hidden');
             $('login-screen').classList.remove('hidden');
-            showToast(
-              isAr()
-                ? 'هذا الحساب مرتبط بجهاز آخر بالفعل. كل حساب يعمل من جهاز واحد فقط — تواصل مع المشرف عبر واتساب (01055205659) لفك الارتباط.'
-                : 'This account is already bound to another device. Contact admin on WhatsApp (01055205659) to reset.',
-              'warn'
-            );
-            return false;
           }
-        }
+        }, () => {});
+      } catch (e) {}
+    }
+
+    async function enforceSingleDevice(fbUser) {
+      if (!fbUser || !isFirebaseReady || !fbDb) return true;
+      if (fbUser.email === OWNER_EMAIL) return true; // Owner exempt
+      const myDeviceId = getDeviceId();
+      try {
+        const ref = fbDb.collection('users').doc(fbUser.uid);
         await ref.set({
           activeDeviceId: myDeviceId,
           activeDeviceLabel: getDeviceLabel(),
           lastLoginAt: firebase.firestore.FieldValue.serverTimestamp(),
         }, { merge: true });
+        startDeviceSessionWatcher(fbUser);
         return true;
       } catch (e) {
         return true;
