@@ -9346,8 +9346,41 @@ async function syncUserToFirestore() {
   } catch (e) {}
 }
 
+let ownerBackfillDone = false;
+async function syncMissingUsersToLeaderboard() {
+  if (ownerBackfillDone || !isFirebaseReady || !fbDb || !state.user || !isPrivilegedUser(state.user)) return 0;
+  ownerBackfillDone = true;
+  try {
+    const [usersSnap, lbSnap] = await Promise.all([
+      fbDb.collection('users').get(),
+      fbDb.collection('leaderboard').get()
+    ]);
+    const existing = new Set(lbSnap.docs.map(d => d.id));
+    let added = 0;
+    const writes = [];
+    usersSnap.forEach(doc => {
+      if (existing.has(doc.id)) return;
+      const d = doc.data() || {};
+      const name = cleanName(d.name || (d.email ? String(d.email).split('@')[0] : 'Student'));
+      const filesCount = Math.max(0, Number(d.filesCount) || (Array.isArray(d.completedFiles) ? d.completedFiles.length : 0));
+      const avgScore = Math.min(100, Math.max(0, Number(d.avgScore) || 0));
+      const xp = Math.min(500000, Math.max(0, Number(d.xp) || 0));
+      writes.push(fbDb.collection('leaderboard').doc(doc.id).set({ name, filesCount, avgScore, xp }, { merge: true }));
+      added++;
+    });
+    if (writes.length) await Promise.allSettled(writes);
+    return added;
+  } catch (e) {
+    ownerBackfillDone = false;
+    return 0;
+  }
+}
+
 async function loadLiveLeaderboard() {
   if (!isFirebaseReady || !fbDb) return;
+  if (state.user && isPrivilegedUser(state.user) && !ownerBackfillDone) {
+    await syncMissingUsersToLeaderboard();
+  }
   try {
     const snap = await fbDb.collection('leaderboard').get();
     const hiddenLb = getHiddenLeaderboardSet();
@@ -9973,7 +10006,7 @@ function renderFiles() {
     const done = state.completedFiles.includes(f.id);
     const linkedQuiz = state.data.quizzes.find((q => q.sourceFileId === f.id)) || subjectQuiz;
     const isQ = f.type === 'questions' && linkedQuiz;
-    return `\n            <article class="bg-white dark:bg-slate-900 rounded-2xl border ${done ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-800'} p-4 flex flex-col justify-between gap-4 shadow-sm hover:shadow-md transition">\n              <div>\n                <div class="flex items-center justify-between gap-2 mb-2.5">\n                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${typeMeta.color}">${isAr() ? typeMeta.ar : typeMeta.en}</span>\n                  <span class="text-[11px] text-slate-400 font-semibold">${isAr() ? `الأسبوع ${f.week || 1}` : `Week ${f.week || 1}`} • ${escHtml(f.format || 'PDF')}</span>\n                </div>\n                <h4 class="font-bold text-sm text-slate-900 dark:text-white leading-snug">${escHtml(isAr() ? f.titleAr : f.titleEn)}</h4>\n                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">${escHtml(isAr() ? f.descAr : f.descEn)}</p>\n              </div>\n              <div class="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">\n                ${isQ ? `\n                  <button data-launch-quiz="${escHtml(linkedQuiz.id)}" class="w-full py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs inline-flex items-center justify-center gap-1.5 transition">\n                    <i data-lucide="play-circle" class="w-4 h-4"></i>\n                    <span>${t('startInteractiveQuiz')}</span>\n                  </button>\n                ` : ''}\n                <div class="flex items-center gap-2">\n                  <button data-toggle-file="${escHtml(f.id)}" class="flex-1 py-2 px-2.5 rounded-xl text-xs font-bold transition ${done ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-200'}">\n                    ${done ? t('completedLabel') : t('markDone')}\n                  </button>\n                  <button data-bookmark-file="${f.id}" title="${isAr() ? 'حفظ في المفضلة' : 'Bookmark'}" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition ${(state.bookmarkedFiles || []).includes(f.id) ? 'text-amber-500 border-amber-300 dark:border-amber-700 bg-amber-50/70 dark:bg-amber-950/30' : 'text-slate-400'}">\n                    <i data-lucide="star" class="w-4 h-4"></i>\n                  </button>\n                  ${f.url ? `<button data-preview-file="${f.id}" class="py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">\n                    ${t('previewBtn')}\n                  </button>\n                  <a href="${escHtml(safeUrl(f.url) || '#')}" target="_blank" rel="noopener" title="${t('openPdf')}" class="p-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white transition">\n                    <i data-lucide="download" class="w-4 h-4"></i>\n                  </a>` : ''}\n                </div>\n              </div>\n            </article>\n          `;
+    return `\n            <article class="bg-white dark:bg-slate-900 rounded-2xl border ${done ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-800'} p-4 flex flex-col justify-between gap-4 shadow-sm hover:shadow-md transition">\n              <div>\n                <div class="flex items-center justify-between gap-2 mb-2.5">\n                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${typeMeta.color}">${isAr() ? typeMeta.ar : typeMeta.en}</span>\n                  <span class="text-[11px] text-slate-400 font-semibold">${isAr() ? `الأسبوع ${f.week || 1}` : `Week ${f.week || 1}`} • ${escHtml(f.format || 'PDF')}</span>\n                </div>\n                <h4 class="font-bold text-sm text-slate-900 dark:text-white leading-snug">${escHtml(isAr() ? f.titleAr : f.titleEn)}</h4>\n                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">${escHtml(isAr() ? f.descAr : f.descEn)}</p>\n              </div>\n              <div class="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">\n                ${isQ ? `\n                  <button data-launch-quiz="${escHtml(linkedQuiz.id)}" class="w-full py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs inline-flex items-center justify-center gap-1.5 transition">\n                    <i data-lucide="play-circle" class="w-4 h-4"></i>\n                    <span>${t('startInteractiveQuiz')}</span>\n                  </button>\n                ` : ''}\n                <div class="flex items-center gap-2">\n                  <button data-toggle-file="${escHtml(f.id)}" class="flex-1 py-2 px-2.5 rounded-xl text-xs font-bold transition ${done ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-200'}">\n                    ${done ? t('completedLabel') : t('markDone')}\n                  </button>\n                  <button data-bookmark-file="${f.id}" title="${isAr() ? 'حفظ في المفضلة' : 'Bookmark'}" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition ${(state.bookmarkedFiles || []).includes(f.id) ? 'text-amber-500 border-amber-300 dark:border-amber-700 bg-amber-50/70 dark:bg-amber-950/30' : 'text-slate-400'}">\n                    <i data-lucide="star" class="w-4 h-4"></i>\n                  </button>\n                  ${f.url ? `<button data-preview-file="${f.id}" class="py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">\n                    ${t('previewBtn')}\n                  </button>\n                  <a href="${escHtml(toDriveDownloadUrl(f.url) || safeUrl(f.url) || '#')}" target="_blank" rel="noopener noreferrer" title="${t('openPdf')}" class="p-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white transition">\n                    <i data-lucide="download" class="w-4 h-4"></i>\n                  </a>` : ''}\n                </div>\n              </div>\n            </article>\n          `;
   })).join('');
   grid.innerHTML = htmlOut;
   if (window.lucide) lucide.createIcons();
@@ -10363,10 +10396,22 @@ function toDrivePreviewUrl(url) {
   return url;
 }
 
+function toDriveDownloadUrl(url) {
+  const s = safeUrl(url);
+  if (!s) return '';
+  const m = s.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  if (m) return `https://drive.google.com/uc?export=download&id=${m[1]}`;
+  return s;
+}
+
 function openPreviewModal(fileId) {
   modalFileId = fileId;
   const f = state.data.files.find((x => x.id === fileId));
   if (!f) return;
+  if (!safeUrl(f.url)) {
+    showToast(isAr() ? 'هذا الملف تفاعلي ولا يوجد رابط PDF مرفق.' : 'This item has no attached PDF link.', 'warn');
+    return;
+  }
   const sub = state.data.subjects.find((s => s.id === f.subjectId));
   const typeMeta = TYPE_LABELS[f.type] || TYPE_LABELS.lecture;
   const done = state.completedFiles.includes(f.id);
@@ -10374,7 +10419,7 @@ function openPreviewModal(fileId) {
   $('modal-file-title').textContent = isAr() ? f.titleAr : f.titleEn;
   $('modal-file-meta').textContent = `${sub ? isAr() ? sub.ar : sub.en : ''} • ${f.format || 'PDF'}`;
   $('modal-file-desc').textContent = isAr() ? f.descAr : f.descEn;
-  $('modal-download-btn').href = safeUrl(f.url) || '#';
+  $('modal-download-btn').href = toDriveDownloadUrl(f.url) || safeUrl(f.url) || '#';
   $('modal-pdf-iframe').src = safeUrl(toDrivePreviewUrl(f.url)) || 'about:blank';
   $('modal-toggle-done').textContent = done ? t('completedLabel') : t('markDone');
   $('preview-modal').classList.remove('hidden');
@@ -11118,6 +11163,11 @@ function renderAdminAnalytics() {
 })();
 
 document.addEventListener('click', (e => {
+  const pv = e.target.closest('[data-preview-file]');
+  if (pv && !pv.closest('#files-grid')) {
+    openPreviewModal(pv.getAttribute('data-preview-file'));
+    return;
+  }
   const bf = e.target.closest('[data-bookmark-file]');
   if (bf) {
     toggleBookmarkFile(bf.getAttribute('data-bookmark-file'));
