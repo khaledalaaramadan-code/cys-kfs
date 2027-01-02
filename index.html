@@ -102,7 +102,7 @@ html[dir=ltr] #ai-helper-fab{right:16px!important;left:auto!important}
 #app-shell main{background:radial-gradient(900px 420px at 100% -10%,rgba(6,182,212,.09),transparent),radial-gradient(700px 380px at -10% 30%,rgba(37,99,235,.07),transparent);max-width:1240px;width:100%;margin-inline:auto}
 #app-shell .rounded-2xl{border-radius:22px}
 #app-shell main section .rounded-2xl{box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px -18px rgba(15,23,42,.18)}
-#app-shell header{backdrop-filter:blur(14px)}
+#app-shell header{backdrop-filter:blur(14px)} @media (max-width:639px){#notif-panel{position:fixed!important;top:64px!important;left:12px!important;right:12px!important;inset-inline:12px!important;width:auto!important;max-width:none!important;max-height:70vh!important;overflow-y:auto!important;z-index:80!important}#notif-list{max-height:52vh!important}}
 #hero{position:relative;overflow:hidden;border-radius:26px;padding:24px;color:#fff;background:linear-gradient(120deg,#0f172a,#1d4ed8 55%,#06b6d4);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;box-shadow:0 22px 40px -22px rgba(29,78,216,.7)}
 #hero::after{content:'';position:absolute;inset-inline-end:-60px;top:-90px;width:260px;height:260px;border-radius:50%;border:38px solid rgba(255,255,255,.08);pointer-events:none}
 #hero>*{position:relative;z-index:1}
@@ -5845,6 +5845,74 @@ const DEFAULT_DATA = {
    "sourceFileId": "cc-2"
   },
   {
+   "id": "q-cc-exam-2026",
+   "subjectId": "cybercrime",
+   "durationMin": 120,
+   "rev": 1,
+   "titleAr": "امتحان الجريمة السيبرانية — جامعة كفر الشيخ الأهلية (2026/12/31)",
+   "titleEn": "Cybercrime Final Exam — KFS National Univ. (2026/12/31)",
+   "questions": [
+    {
+     "id": "cc-ex26-q1",
+     "type": "essay",
+     "promptAr": "[امتحان الفصل الدراسي الأول 2026/2027 — أجب عن سؤالين فقط]\nالسؤال الأول: تكلم عن صور الجرائم السيبرانية؟",
+     "promptEn": "[First Term Exam 2026/2027 — Answer only two questions]\nQ1: Discuss the forms (types) of cybercrimes?",
+     "modelAnswerAr": "تتعدد صور الجرائم السيبرانية تبعًا لمحل الاعتداء ودور الحاسب والشبكة، ومن أبرزها:\n1. الجرائم الموجهة ضد أنظمة المعلومات والبيانات (الدخول غير المشروع، اعتراض البيانات، الإتلاف والتخريب، هجمات حجب الخدمة DoS/DDoS، وبرامج الفدية والفيروسات).\n2. الجرائم التي يكون فيها النظام أداة لارتكاب جرائم تقليدية (الاحتيال والنصب الإلكتروني، سرقة الأموال وبيانات البطاقات البنكية، التزوير الإلكتروني، والتشهير والابتزاز).\n3. الجرائم المتعلقة بالمحتوى غير المشروع (نشر الأخبار الكاذبة والشائعات، الجرائم الماسة بالآداب العامة وحرمة الحياة الخاصة، التحريض على العنف والكراهية، والاستغلال الإلكتروني للأطفال).\n4. جرائم الاعتداء على الملكية الفكرية والتجارة الإلكترونية (قرصنة البرامج والمصنفات، وسرقة الأسرار التجارية والعلامات التجارية رقميًا).\n5. الجرائم السيبرانية المنظمة والعابرة للحدود (الإرهاب الإلكتروني، التجسس السيبراني، وغسل الأموال عبر الأصول الرقمية).",
+     "modelAnswerEn": "Forms of cybercrime vary according to the target and the system's role, primarily including:\n1. Offenses against information systems and data (unauthorized access/hacking, illegal interception, data damage, DoS/DDoS attacks, malware, and ransomware).\n2. Computer-assisted traditional crimes (online fraud, theft of funds or payment card data, electronic forgery, defamation, and sextortion/blackmail).\n3. Content-related offenses (spreading disinformation, violating privacy and public morals, hate speech/incitement to violence, and online child exploitation).\n4. Intellectual property and e-commerce offenses (software/media piracy, digital trade-secret theft, and trademark infringement).\n5. Organized and transnational cybercrimes (cyber-terrorism, cyber-espionage, and money laundering using digital assets)."
+    },
+    {
+     "id": "cc-ex26-q2",
+     "type": "essay",
+     "promptAr": "[امتحان الفصل الدراسي الأول 2026/2027 — أجب عن سؤالين فقط]\nالسؤال الثاني: تناول بالشرح أركان الجريمة السيبرانية في النظم الوطنية؟",
+     "promptEn": "[First Term Exam 2026/2027 — Answer only two questions]\nQ2: Explain the elements of cybercrime under national legal systems?",
+     "modelAnswerAr": "تقوم الجريمة السيبرانية في النظم الوطنية على ثلاثة أركان أساسية:\n1. الركن الشرعي (النص القانوني): لا جريمة ولا عقوبة إلا بنص؛ ويتمثل في تجريم الأفعال السيبرانية بنصوص صريحة في القوانين الوطنية (مثل قانون مكافحة جرائم تقنية المعلومات المصري رقم 175 لسنة 2018)، مع بيان عدم توافر سبب من أسباب الإباحة.\n2. الركن المادي: المظهر الخارجي للجريمة ويتكون من:\n   • السلوك الإجرامي (فعل إيجابي أو امتناع، مثل الدخول أو البقاء غير المشروع أو التعديل أو التعطيل).\n   • النتيجة الإجرامية (الأثر الضار أو الخطر، مثل تسريب البيانات أو تعطيل الخدمة أو إتلاف المعلومات).\n   • علاقة السببية بين السلوك الإجرامي والنتيجة التي تحققت.\n3. الركن المعنوي (القصد الجنائي): الإرادة الآثمة للجاني، وغالبًا ما يشترط القصد الجنائي العام (العلم بتجريم الفعل وعناصره + إرادة ارتكابه)، وقد يتطلب القانون في بعض الجرائم قصدًا خاصًا (مثل نية الإضرار أو الاستيلاء على أموال أو بيانات الغير).",
+     "modelAnswerEn": "Under national legal systems, cybercrime consists of three core elements:\n1. Legal Element (Legality): Nullum crimen sine lege — the act must be explicitly criminalized by a valid national statute (e.g., Egypt's Law No. 175 of 2018 on Combating Information Technology Crimes) with no lawful justification.\n2. Material Element (Actus Reus): The external manifestation comprising:\n   • Criminal conduct (commission or omission, e.g., unauthorized access, tampering, or disruption).\n   • Criminal result (harm or danger, e.g., data breach, service outage, or system damage).\n   • Causation linking the criminal conduct directly to the result.\n3. Mental Element (Mens Rea): Criminal intent — typically general intent (knowledge and will to commit the prohibited act), and for certain offenses a specific intent (e.g., intent to defraud, obtain unlawful gain, or cause damage)."
+    },
+    {
+     "id": "cc-ex26-q3",
+     "type": "essay",
+     "promptAr": "[امتحان الفصل الدراسي الأول 2026/2027 — أجب عن سؤالين فقط]\nالسؤال الثالث: تناول بالشرح شروط قيام المسئولية المدنية عن الجرائم السيبرانية؟",
+     "promptEn": "[First Term Exam 2026/2027 — Answer only two questions]\nQ3: Explain the conditions for establishing civil liability for cybercrimes?",
+     "modelAnswerAr": "تستهدف المسئولية المدنية جبر الضرر الذي لحق بالمضرور عبر التعويض، ولا تقوم إلا بتوافر ثلاثة شروط (أركان) متكاملة:\n1. الخطأ (السيبراني): انحراف الجاني عن السلوك المألوف للشخص العادي أو الإخلال بالتزام قانوني أو عقدي في البيئة الرقمية (مثل الاختراق، إتلاف البيانات، تسريب بيانات العملاء، أو الإخلال بالتزامات الأمان والحماية).\n2. الضرر: أذى يصيب المضرور في مصلحة مشروعة، ويشترط أن يكون محققًا ومباشرًا وشخصيًا، وقد يكون:\n   • ضررًا ماديًا (خسائر مالية، تكاليف استعادة الأنظمة والبيانات، فوات الكسب).\n   • ضررًا أدبيًا أو معنويًا (المساس بالسمعة، الشرف، الاعتبار، أو الخصوصية).\n3. علاقة السببية: أن يكون الضرر نتيجة طبيعية ومباشرة للخطأ السيبراني؛ بحيث ينقطع التزام المسئولية إذا ثبت السبب الأجنبي (كالقوة القاهرة، أو خطأ المضرور، أو فعل الغير).",
+     "modelAnswerEn": "Civil liability aims to compensate the victim for harm caused by a cybercrime and requires three essential conditions:\n1. Fault (Cyber Fault): A breach of a legal, contractual, or general duty of care in the digital environment (e.g., hacking, data destruction, leaking customer data, or failing to maintain required security controls).\n2. Damage (Harm): Actual, direct, and personal injury to a legitimate interest, which may be:\n   • Material/economic damage (financial loss, system/data recovery costs, loss of profit).\n   • Moral/non-material damage (reputational harm, violation of privacy, distress).\n3. Causation: A direct causal link showing the damage resulted naturally from the cyber fault; liability may be negated by an extraneous cause (force majeure, victim's own fault, or third-party act)."
+    }
+   ]
+  },
+  {
+   "id": "q-cc-exam-2025",
+   "subjectId": "cybercrime",
+   "durationMin": 180,
+   "rev": 1,
+   "titleAr": "امتحان الجريمة السيبرانية — جامعة كفر الشيخ (2025/12/25)",
+   "titleEn": "Cybercrime Final Exam — KFS Univ. (2025/12/25)",
+   "questions": [
+    {
+     "id": "cc-ex25-q1",
+     "type": "essay",
+     "promptAr": "[امتحان الفصل الدراسي الأول 2025/2026 — أجب عن سؤالين فقط]\nالسؤال الأول: تكلم بالتفصيل عن صور الجرائم السيبرانية؟",
+     "promptEn": "[First Term Exam 2025/2026 — Answer only two questions]\nQ1: Discuss in detail the forms (types) of cybercrimes?",
+     "modelAnswerAr": "تتنوع صور الجرائم السيبرانية ويمكن تصنيفها تفصيلًا كما يلي:\n1. جرائم الاعتداء على سلامة وسرية وتوافر الأنظمة والبيانات (CIA):\n   • الدخول أو البقاء غير المشروع في حساب خاص أو نظام أو شبكة معلوماتية.\n   • اعتراض البيانات أو التجسس الإلكتروني.\n   • إتلاف البيانات أو تعديلها أو محوها أو تعطيل الأنظمة (بما فيها هجمات الفيروسات وبرامج الفدية وحجب الخدمة DoS/DDoS).\n2. جرائم الاحتيال والاعتداء على الأموال عبر الإنترنت: التصيد الاحتيالي (Phishing)، سرقة بيانات البطاقات الائتمانية والحسابات البنكية، وانتحال الصفة، والتزوير الإلكتروني للمحررات والمستندات.\n3. جرائم المحتوى وحرمة الحياة الخاصة: التشهير والسب والقذف الإلكتروني، الابتزاز الرقمي، نشر الشائعات والأخبار الكاذبة، الاعتداء على الآداب العامة، والاستغلال الإلكتروني للأطفال.\n4. جرائم الملكية الفكرية والتجارة الإلكترونية: النسخ والتوزيع غير المشروع للبرامج والمصنفات، وسرقة الأسرار التجارية والمنافسة غير المشروعة رقميًا.\n5. الجرائم السيبرانية ذات الطابع الدولي أو المنظم: الإرهاب الإلكتروني، الهجمات على البنية التحتية الحرجة، وغسل الأموال باستخدام العملات والأصول الرقمية.",
+     "modelAnswerEn": "Cybercrimes can be classified in detail as follows:\n1. Offenses against Confidentiality, Integrity, and Availability (CIA) of systems and data:\n   • Unauthorized access to or remaining inside accounts, systems, or networks.\n   • Illegal interception and digital espionage.\n   • Data tampering, deletion, destruction, and service disruption (malware, ransomware, DoS/DDoS).\n2. Cyber fraud and financial offenses: Phishing, payment card/bank credential theft, identity theft, and electronic forgery.\n3. Content and privacy offenses: Online defamation, cyber-extortion/blackmail, spreading disinformation, violations of public morals, and online child exploitation.\n4. Intellectual property and e-commerce offenses: Software and media piracy, trade-secret theft, and unfair digital competition.\n5. Organized and transnational cybercrimes: Cyber-terrorism, attacks on critical infrastructure, and money laundering via digital assets."
+    },
+    {
+     "id": "cc-ex25-q2",
+     "type": "essay",
+     "promptAr": "[امتحان الفصل الدراسي الأول 2025/2026 — أجب عن سؤالين فقط]\nالسؤال الثاني: تناول بالشرح شروط قيام المسئولية الجنائية عن الجرائم السيبرانية؟",
+     "promptEn": "[First Term Exam 2025/2026 — Answer only two questions]\nQ2: Explain the conditions for establishing criminal liability for cybercrimes?",
+     "modelAnswerAr": "لقيام المسئولية الجنائية عن الجريمة السيبرانية وتوقيع العقوبة القانونية يلزم توافر الشروط التالية:\n1. وجود نص تجريمي سارٍ (مبدأ الشرعية): أن يكون الفعل مجرمًا بنص قانوني صريح وقت ارتكابه وعدم توافر سبب من أسباب الإباحة (مثل استعمال الحق أو الأداء المشروع للوظيفة في إطار القانون).\n2. ثبوت الركن المادي للجريمة: تحقق السلوك الإجرامي الإلكتروني ونسبته إلى المتهم بدليل رقمي مشروع، مع تحقق النتيجة الإجرامية وعلاقة السببية في الجرائم ذات النتيجة.\n3. توافر الركن المعنوي (الإثم الجنائي): ثبوت القصد الجنائي (العلم والإرادة) في الجرائم العمدية، أو الخطأ غير العمدي متى نص القانون على العقاب عليه.\n4. الأهلية الجنائية والإسناد المعنوي (الإدراك والاختيار): أن يكون الجاني شخصًا متمتعًا بالتمييز وحرية الاختيار، دون توافر مانع من موانع المسئولية الجنائية (كالجنون أو الإكراه أو صغر السن غير المميز)، كما قد يسأل الشخص الاعتباري جنائيًا وفق النصوص الخاصة.\n5. مشروعية الدليل الرقمي والإجراءات: أن تُجمع الأدلة الرقمية (السجلات، عناوين IP، الأجهزة المضبوطة) وفق إجراءات قانونية سليمة تحفظ سلامتها من العبث وتجيز التعويل عليها أمام القضاء.",
+     "modelAnswerEn": "Establishing criminal liability for a cybercrime requires the following conditions:\n1. Existence of an applicable penal text (Principle of Legality): The conduct must be explicitly criminalized by law at the time of commission, with no lawful justification.\n2. Proof of the Material Element: Verifiable electronic conduct attributable to the accused, along with the criminal result and causation where required.\n3. Proof of the Mental Element: Criminal intent (knowledge and will) for intentional offenses, or criminal negligence where penalized by statute.\n4. Criminal Capacity and Attributability: The perpetrator must possess discernment and free will, with no defense negating liability (e.g., insanity, coercion, or lack of age of responsibility); legal entities may also bear liability where provided by law.\n5. Admissibility and Integrity of Digital Evidence: Digital evidence (logs, IP records, seized devices) must be legally obtained and preserved against tampering to be admissible in court."
+    },
+    {
+     "id": "cc-ex25-q3",
+     "type": "essay",
+     "promptAr": "[امتحان الفصل الدراسي الأول 2025/2026 — أجب عن سؤالين فقط]\nالسؤال الثالث: تكلم عن صور التعويض في المسئولية المدنية عن الجرائم السيبرانية؟",
+     "promptEn": "[First Term Exam 2025/2026 — Answer only two questions]\nQ3: Discuss the forms of compensation (remedies) in civil liability for cybercrimes?",
+     "modelAnswerAr": "يهدف التعويض إلى إعادة المضرور إلى الوضع الذي كان عليه قبل وقوع الجريمة السيبرانية قدر الإمكان، وتتمثل أهم صوره فيما يلي:\n1. التعويض العيني: إعادة الحال إلى ما كانت عليه قبل وقوع الضرر متى كان ذلك ممكنًا وغير مرهق للمدين، ومن أمثلته في المجال السيبراني: حذف المحتوى المسيء أو المسرب، استعادة البيانات والملفات أو إعادة تشغيل النظام، أو نشر تكذيب أو اعتذار يزيل أثر التشهير.\n2. التعويض النقدي (بمقابل): وهو الصورة الأصلية والأكثر شيوعًا عند تعذر التعويض العيني أو عدم كفايته، ويُقدّر بمبلغ من المال يغطي الخسارة الفعلية وما فات المضرور من كسب، سواء عن:\n   • الضرر المادي (تكاليف الإصلاح والاستعادة والأمن السيبراني والخسائر المالية).\n   • الضرر الأدبي أو المعنوي (المساس بالسمعة والشرف والخصوصية والألم النفسي).\n3. التعويض الاتفاقي (الشرط الجزائي): مبلغ يحدده الطرفان مسبقًا في العقد (مثل عقود خدمات الحوسبة السحابية أو حماية البيانات) حال الإخلال بالالتزامات السيبرانية، مع خضوعه لسلطة القاضي في التعديل إذا كان مبالغًا فيه.\n4. التعويض القضائي والقانوني: يقدره القاضي وفق حجم الضرر الفعلي عند عدم وجود اتفاق، مع مراعاة الفوائد القانونية أو الغرامات التهديدية عند التأخر في التنفيذ العيني (مثل عدم حذف محتوى منتهك للخصوصية).",
+     "modelAnswerEn": "Civil compensation aims to restore the victim, as far as possible, to the position they would have occupied had the cybercrime not occurred. Its main forms include:\n1. Specific Performance / Restitution in Kind: Restoring the prior state whenever feasible (e.g., removing leaked or defamatory content, restoring damaged data/systems, or publishing a formal retraction/apology).\n2. Monetary Compensation (Damages): The primary remedy when restitution is impossible or insufficient, covering actual loss and lost profits for both:\n   • Material damage (recovery/security expenses, financial losses).\n   • Moral/non-material damage (reputational harm, privacy violation, distress).\n3. Liquidated/Contractual Damages: Pre-agreed sums specified in contracts (e.g., cloud hosting or data-protection agreements) in the event of a breach, subject to judicial adjustment if excessive.\n4. Judicial and Statutory Compensation: Assessed by the court based on actual harm when no prior agreement exists, potentially paired with statutory interest or astreinte (periodic coercive fines) to enforce compliance (e.g., timely content takedown)."
+    }
+   ]
+  },
+  {
    "id": "q-ph",
    "subjectId": "physics-1",
    "durationMin": 60,
@@ -9483,7 +9551,7 @@ async function saveContentToFirestore() {
 
 const STORAGE_KEY = 'kfs_cyber_portal_v6';
 
-const CONTENT_VERSION = 31;
+const CONTENT_VERSION = 32;
 
 function loadState() {
   try {
@@ -10729,7 +10797,7 @@ $('notif-btn').addEventListener('click', (e => {
 }));
 
 document.addEventListener('click', (e => {
-  if (!$('notif-panel').contains(e.target) && e.target !== $('notif-btn')) $('notif-panel').classList.add('hidden');
+  if (!$('notif-panel').contains(e.target) && !$('notif-btn').contains(e.target)) $('notif-panel').classList.add('hidden');
 }));
 
 $('clear-notif-btn').addEventListener('click', (() => {
